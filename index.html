@@ -13,44 +13,44 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 
-    <!-- NAVEGACIÓN RESPONSIVA (PC + CELULAR) -->
-    <header class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-md shadow-sm z-50">
+    <!-- NAVEGACIÓN TRANSPARENTE CON TRANSICIÓN AL SCROLL (PC + CELULAR) -->
+    <header id="barraNavegacion" class="fixed top-0 left-0 w-full bg-transparent transition-all duration-300 z-50">
         <div class="max-w-6xl mx-auto px-4 py-3.5 md:py-4 flex justify-between items-center">
-            <a href="#" class="text-xl md:text-2xl font-bold text-indigo-900 flex items-center gap-2 shrink-0">
-                <span class="bg-amber-500 text-white p-1.5 rounded-lg text-sm">✝</span>
+            <a href="#" class="text-xl md:text-2xl font-bold text-white flex items-center gap-2 shrink-0 drop-shadow-sm">
+                <span class="bg-amber-500 text-slate-950 p-1.5 rounded-lg text-sm font-black">✝</span>
                 IPUC HDS
             </a>
 
             <!-- Menú PC -->
-            <nav class="hidden md:flex gap-8 font-medium text-slate-600">
-                <a href="#inicio" class="hover:text-amber-600 transition">Inicio</a>
-                <a href="#nosotros" class="hover:text-amber-600 transition">Nosotros</a>
-                <a href="#discipulado" class="hover:text-amber-600 transition">Discipulado</a>
-                <a href="#horarios" class="hover:text-amber-600 transition">Horarios</a>
-                <a href="#ubicacion" class="hover:text-amber-600 transition">Ubicación</a>
+            <nav class="hidden md:flex gap-8 font-medium text-white/90">
+                <a href="#inicio" class="hover:text-amber-300 transition">Inicio</a>
+                <a href="#nosotros" class="hover:text-amber-300 transition">Nosotros</a>
+                <a href="#discipulado" class="hover:text-amber-300 transition">Discipulado</a>
+                <a href="#horarios" class="hover:text-amber-300 transition">Horarios</a>
+                <a href="#ubicacion" class="hover:text-amber-300 transition">Ubicación</a>
             </nav>
 
             <!-- Botón Visítanos PC -->
-            <a href="#ubicacion" class="hidden md:inline-block bg-indigo-900 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-indigo-800 transition shadow-md">
+            <a href="#ubicacion" class="hidden md:inline-block bg-amber-500 text-slate-950 px-5 py-2.5 rounded-full text-sm font-bold hover:bg-amber-400 transition shadow-md">
                 Visítanos
             </a>
 
             <!-- Botón Menú Celular -->
             <button type="button" id="btnMenuMovil" aria-label="Abrir menú" aria-expanded="false"
-                    class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-950 text-white hover:bg-indigo-900 transition cursor-pointer">
+                    class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-950/65 text-white border border-white/25 hover:bg-indigo-900/80 transition cursor-pointer">
                 <span id="iconoMenuMovil" class="text-xl leading-none">&#9776;</span>
             </button>
         </div>
 
         <!-- Menú desplegable Celular -->
-        <div id="menuMovil" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-4 shadow-lg">
-            <nav class="flex flex-col gap-2.5 font-medium text-slate-700">
-                <a href="#inicio" class="enlace-movil py-2 px-3 rounded-lg hover:bg-amber-50 hover:text-amber-600 transition">Inicio</a>
-                <a href="#nosotros" class="enlace-movil py-2 px-3 rounded-lg hover:bg-amber-50 hover:text-amber-600 transition">Nosotros</a>
-                <a href="#discipulado" class="enlace-movil py-2 px-3 rounded-lg hover:bg-amber-50 hover:text-amber-600 transition">Discipulado</a>
-                <a href="#horarios" class="enlace-movil py-2 px-3 rounded-lg hover:bg-amber-50 hover:text-amber-600 transition">Horarios</a>
-                <a href="#ubicacion" class="enlace-movil py-2 px-3 rounded-lg hover:bg-amber-50 hover:text-amber-600 transition">Ubicación</a>
-                <a href="#ubicacion" class="enlace-movil mt-2 bg-indigo-900 text-white text-center py-3 rounded-xl text-sm font-semibold hover:bg-indigo-800 transition">
+        <div id="menuMovil" class="hidden md:hidden bg-indigo-950/85 backdrop-blur-md border-t border-white/15 px-4 py-4 shadow-xl">
+            <nav class="flex flex-col gap-2.5 font-medium text-white">
+                <a href="#inicio" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Inicio</a>
+                <a href="#nosotros" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Nosotros</a>
+                <a href="#discipulado" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Discipulado</a>
+                <a href="#horarios" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Horarios</a>
+                <a href="#ubicacion" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Ubicación</a>
+                <a href="#ubicacion" class="enlace-movil mt-2 bg-amber-500 text-slate-950 text-center py-3 rounded-xl text-sm font-bold hover:bg-amber-400 transition">
                     Visítanos
                 </a>
             </nav>
@@ -125,7 +125,7 @@
                     <!-- Contenedor desplazable -->
                     <div id="carruselEventosViewport" class="relative w-full overflow-x-auto no-scrollbar rounded-2xl scroll-smooth">
                         <div id="pistaEventos" class="pista-eventos gap-4 sm:gap-5 py-1">
-                            <!-- GRUPO ORIGINAL DE EVENTOS (Edita imagen, fecha, título y texto) -->
+                            <!-- GRUPO ORIGINAL DE EVENTOS -->
                             <article class="tarjeta-evento w-64 sm:w-80 shrink-0 bg-indigo-950/75 backdrop-blur-md border border-white/15 rounded-2xl overflow-hidden shadow-xl flex flex-col">
                                 <div class="relative h-36 sm:h-40 w-full overflow-hidden">
                                     <img src="imagenes/img1.jpeg" alt="Evento 1" class="w-full h-full object-cover">
@@ -281,7 +281,6 @@
     <section id="nosotros" class="py-16 md:py-20 max-w-6xl mx-auto px-4">
         <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div class="rounded-2xl overflow-hidden shadow-xl">
-                <!-- Reemplaza por tu foto local: src="imagenes/..." -->
                 <img src="imagenes/casa2.JPG" 
                      alt="Comunidad" class="w-full h-64 sm:h-80 md:h-96 object-cover">
             </div>
@@ -517,6 +516,25 @@
     </footer>
 
     <script>
+        // Efecto transparente arriba y fondo semitransparente suave al hacer scroll
+        (function () {
+            const header = document.getElementById('barraNavegacion');
+            if (!header) return;
+
+            function actualizarBarra() {
+                if (window.scrollY > 40) {
+                    header.classList.remove('bg-transparent');
+                    header.classList.add('bg-indigo-950/75', 'backdrop-blur-md', 'shadow-md');
+                } else {
+                    header.classList.add('bg-transparent');
+                    header.classList.remove('bg-indigo-950/75', 'backdrop-blur-md', 'shadow-md');
+                }
+            }
+
+            window.addEventListener('scroll', actualizarBarra, { passive: true });
+            actualizarBarra();
+        })();
+
         // Menú desplegable para celular
         (function () {
             const btnMenu = document.getElementById('btnMenuMovil');
@@ -591,7 +609,6 @@
                 const paso = obtenerPasoTarjeta();
                 const anchoTotalPista = pista.scrollWidth / 2;
 
-                // Calcula la posición actual visual si está animando
                 const estiloActual = window.getComputedStyle(pista).transform;
                 let txActual = desplazamientoManual;
 
@@ -600,11 +617,9 @@
                     txActual = matriz.m41;
                 }
 
-                // Detenemos animación CSS temporalmente para fijar desplazamiento manual suave
                 pista.style.animation = 'none';
                 desplazamientoManual = txActual + (direccion * paso);
 
-                // Ajusta límites para evitar quedar en blanco
                 if (desplazamientoManual > 0) {
                     desplazamientoManual = -Math.max(0, anchoTotalPista - paso);
                 } else if (Math.abs(desplazamientoManual) >= anchoTotalPista) {
@@ -614,7 +629,6 @@
                 pista.style.transition = 'transform 0.35s ease';
                 pista.style.transform = `translateX(${desplazamientoManual}px)`;
 
-                // Reactiva animación automática tras la pausa
                 clearTimeout(temporizadorReanudar);
                 temporizadorReanudar = setTimeout(() => {
                     pista.style.transition = '';

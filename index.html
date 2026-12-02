@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPUC HDS</title>
+    <!-- Tailwind CSS para diseño moderno y rápido -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente moderna de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- NAVEGACIÓN RESPONSIVA (PC + CELULAR) -->
+    <header class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 md:py-4 flex justify-between items-center">
+            <a href="#" class="text-xl md:text-2xl font-bold text-indigo-900 flex items-center gap-2 shrink-0">
+                <span class="bg-amber-500 text-white p-1.5 rounded-lg text-sm">✝</span>
+                IPUC HDS
+            </a>
+
+            <!-- Menú PC -->
+            <nav class="hidden md:flex gap-8 font-medium text-slate-600">
+                <a href="#inicio" class="hover:text-amber-600 transition">Inicio</a>
+                <a href="#nosotros" class="hover:text-amber-600 transition">Nosotros</a>
+                <a href="#discipulado" class="hover:text-amber-600 transition">Discipulado</a>
+                <a href="#horarios" class="hover:text-amber-600 transition">Horarios</a>
+                <a href="#ubicacion" class="hover:text-amber-600 transition">Ubicación</a>
+            </nav>
+
+            <!-- Botón Visítanos PC -->
+            <a href="#ubicacion" class="hidden md:inline-block bg-indigo-900 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-indigo-800 transition shadow-md">
+                Visítanos
+            </a>
+
+            <!-- Botón Menú Celular -->
+            <button type="button" id="btnMenuMovil" aria-label="Abrir menú" aria-expanded="false"
+                    class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-950 text-white hover:bg-indigo-900 transition cursor-pointer">
+                <span id="iconoMenuMovil" class="text-xl leading-none">&#9776;</span>
+            </button>
+        </div>
+
+        <!-- Menú desplegable Celular -->
+        <div id="menuMovil" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-4 shadow-lg">
+            <nav class="flex flex-col gap-2.5 font-medium text-slate-700">
+                <a href="#inicio" class="enlace-movil py-2 px-3 rounded-lg hover:bg-amber-50 hover:text-amber-600 transition">Inicio</a>
+                <a href="#nosotros" class="enlace-movil py-2 px-3 rounded-lg hover:bg-amber-50 hover:text-amber-600 transition">Nosotros</a>
+                <a href="#discipulado" class="enlace-movil py-2 px-3 rounded-lg hover:bg-amber-50 hover:text-amber-600 transition">Discipulado</a>
+                <a href="#horarios" class="enlace-movil py-2 px-3 rounded-lg hover:bg-amber-50 hover:text-amber-600 transition">Horarios</a>
+                <a href="#ubicacion" class="enlace-movil py-2 px-3 rounded-lg hover:bg-amber-50 hover:text-amber-600 transition">Ubicación</a>
+                <a href="#ubicacion" class="enlace-movil mt-2 bg-indigo-900 text-white text-center py-3 rounded-xl text-sm font-semibold hover:bg-indigo-800 transition">
+                    Visítanos
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PORTADA (HERO SECTION) CON PRÓXIMOS EVENTOS -->
+    <section id="inicio" class="relative pt-28 pb-14 md:pt-40 md:pb-24 flex items-center justify-center text-center text-white overflow-hidden">
+        <!-- Imagen de fondo -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="imagenes/img2.jpeg" 
+                 alt="Congregación IPUC HDS" 
+                 class="w-full h-full object-cover object-center md:object-[70%_center]">
+            <div class="absolute inset-0 bg-indigo-950/75"></div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-6xl mx-auto px-4">
+            <div class="relative flex flex-col lg:flex-row items-center justify-center min-h-[260px] gap-8 lg:gap-0">
+                <!-- Texto principal centrado -->
+                <div class="max-w-xl mx-auto text-center px-1 sm:px-2">
+                    <span class="inline-block py-1 px-3 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-xs sm:text-sm font-medium mb-4">
+                        Caminando hacia la excelencia
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-5 md:mb-6 leading-tight">
+                        Bienvenido a casa, hay un lugar para ti.
+                    </h1>
+                    <p class="text-base sm:text-lg md:text-xl text-slate-200 mb-7 md:mb-8 font-light">
+                        Pertenecemos a la iglesia pentecostal unidad de colombia.
+                        Un señor, una fé y un bautismo.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+                        <a href="#horarios" class="bg-amber-500 text-slate-950 font-bold px-6 sm:px-8 py-3.5 sm:py-4 rounded-full hover:bg-amber-400 transition shadow-lg text-sm sm:text-base">
+                            Ver horarios de Reunión
+                        </a>
+                        <a href="#nosotros" class="bg-white/10 backdrop-blur-sm border border-white/30 text-white font-semibold px-6 sm:px-8 py-3.5 sm:py-4 rounded-full hover:bg-white/20 transition text-sm sm:text-base">
+                            Conócenos más
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Burbuja de video DERECHA -->
+                <div class="lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 flex flex-col items-center z-20">
+                    <div class="video-burbuja w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 bg-indigo-950 relative">
+                        <video controls preload="metadata" poster="imagenes/img2.jpeg" class="w-full h-full object-cover">
+                            <!-- Cambia 'videos/portada-derecha.mp4' por el nombre real de tu archivo -->
+                            <source src="videos/portada-derecha.mp4" type="video/mp4">
+                            Tu navegador no soporta la reproducción de video HTML5.
+                        </video>
+                    </div>
+                    <span class="mt-2.5 text-[11px] font-bold uppercase tracking-wider text-amber-300 bg-indigo-950/85 px-3 py-0.5 rounded-full border border-amber-400/40">
+                        Pst. Pablo Martín
+                    </span>
+                </div>
+            </div>
+
+            <!-- PRÓXIMOS EVENTOS (SCROLL AUTOMÁTICO + FLECHAS LATERALES) -->
+            <div class="mt-12 md:mt-14 pt-8 md:pt-10 border-t border-white/15 text-left">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5 md:mb-6 px-1">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Agenda Especial</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white mt-0.5">Próximos Eventos</h2>
+                    </div>
+                </div>
+
+                <div class="relative flex items-center">
+                    <!-- Flecha Izquierda (Atrás) -->
+                    <button type="button" id="btnEventoAnterior" aria-label="Evento anterior"
+                            class="hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-indigo-950/90 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-400/50 shadow-xl transition shrink-0 mr-3 z-20 cursor-pointer">
+                        <span class="text-xl font-bold leading-none">&#8592;</span>
+                    </button>
+
+                    <!-- Contenedor desplazable -->
+                    <div id="carruselEventosViewport" class="relative w-full overflow-x-auto no-scrollbar rounded-2xl scroll-smooth">
+                        <div id="pistaEventos" class="pista-eventos gap-4 sm:gap-5 py-1">
+                            <!-- GRUPO ORIGINAL DE EVENTOS (Edita imagen, fecha, título y texto) -->
+                            <article class="tarjeta-evento w-64 sm:w-80 shrink-0 bg-indigo-950/75 backdrop-blur-md border border-white/15 rounded-2xl overflow-hidden shadow-xl flex flex-col">
+                                <div class="relative h-36 sm:h-40 w-full overflow-hidden">
+                                    <img src="imagenes/img1.jpeg" alt="Evento 1" class="w-full h-full object-cover">
+                                    <span class="absolute top-2.5 left-2.5 bg-amber-500 text-slate-950 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                                        Próximamente
+                                    </span>
+                                </div>
+                                <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">Fecha por confirmar • 07:00 PM</p>
+                                        <h3 class="text-base sm:text-lg font-bold text-white mb-1.5">Vigilia y Oración</h3>
+                                        <p class="text-slate-200 text-xs leading-relaxed">
+                                            Noche especial de búsqueda, adoración y clamor por las familias de Soacha.
+                                        </p>
+                                    </div>
+                                    <p class="mt-3 pt-2.5 border-t border-white/10 text-[11px] font-medium text-amber-200/90">
+                                        IPUC HDS · Templo principal
+                                    </p>
+                                </div>
+                            </article>
+
+                            <article class="tarjeta-evento w-64 sm:w-80 shrink-0 bg-indigo-950/75 backdrop-blur-md border border-white/15 rounded-2xl overflow-hidden shadow-xl flex flex-col">
+                                <div class="relative h-36 sm:h-40 w-full overflow-hidden">
+                                    <img src="imagenes/img2.jpeg" alt="Evento 2" class="w-full h-full object-cover">
+                                    <span class="absolute top-2.5 left-2.5 bg-amber-500 text-slate-950 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                                        Familia
+                                    </span>
+                                </div>
+                                <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">Domingo • 09:30 AM</p>
+                                        <h3 class="text-base sm:text-lg font-bold text-white mb-1.5">Escuela Dominical y Familias</h3>
+                                        <p class="text-slate-200 text-xs leading-relaxed">
+                                            Un encuentro pensado para edificar el hogar con la Palabra de Dios y comunión fraternal.
+                                        </p>
+                                    </div>
+                                    <p class="mt-3 pt-2.5 border-t border-white/10 text-[11px] font-medium text-amber-200/90">
+                                        IPUC HDS · Todos invitados
+                                    </p>
+                                </div>
+                            </article>
+
+                            <article class="tarjeta-evento w-64 sm:w-80 shrink-0 bg-indigo-950/75 backdrop-blur-md border border-white/15 rounded-2xl overflow-hidden shadow-xl flex flex-col">
+                                <div class="relative h-36 sm:h-40 w-full overflow-hidden">
+                                    <img src="imagenes/imgnacer.png" alt="Evento 3" class="w-full h-full object-cover bg-white">
+                                    <span class="absolute top-2.5 left-2.5 bg-amber-500 text-slate-950 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                                        Formación
+                                    </span>
+                                </div>
+                                <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">Sábado • 06:30 PM</p>
+                                        <h3 class="text-base sm:text-lg font-bold text-white mb-1.5">Encuentro de Discipulado</h3>
+                                        <p class="text-slate-200 text-xs leading-relaxed">
+                                            Crece en el conocimiento bíblico y camina hacia la excelencia en cada etapa.
+                                        </p>
+                                    </div>
+                                    <p class="mt-3 pt-2.5 border-t border-white/10 text-[11px] font-medium text-amber-200/90">
+                                        IPUC HDS · Salones de formación
+                                    </p>
+                                </div>
+                            </article>
+
+                            <!-- COPIA DUPLICADA PARA SCROLL CONTINUO SIN CORTES -->
+                            <article class="tarjeta-evento w-64 sm:w-80 shrink-0 bg-indigo-950/75 backdrop-blur-md border border-white/15 rounded-2xl overflow-hidden shadow-xl flex flex-col" aria-hidden="true">
+                                <div class="relative h-36 sm:h-40 w-full overflow-hidden">
+                                    <img src="imagenes/img1.jpeg" alt="" class="w-full h-full object-cover">
+                                    <span class="absolute top-2.5 left-2.5 bg-amber-500 text-slate-950 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                                        Próximamente
+                                    </span>
+                                </div>
+                                <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">Fecha por confirmar • 07:00 PM</p>
+                                        <h3 class="text-base sm:text-lg font-bold text-white mb-1.5">Vigilia y Oración</h3>
+                                        <p class="text-slate-200 text-xs leading-relaxed">
+                                            Noche especial de búsqueda, adoración y clamor por las familias de Soacha.
+                                        </p>
+                                    </div>
+                                    <p class="mt-3 pt-2.5 border-t border-white/10 text-[11px] font-medium text-amber-200/90">
+                                        IPUC HDS · Templo principal
+                                    </p>
+                                </div>
+                            </article>
+
+                            <article class="tarjeta-evento w-64 sm:w-80 shrink-0 bg-indigo-950/75 backdrop-blur-md border border-white/15 rounded-2xl overflow-hidden shadow-xl flex flex-col" aria-hidden="true">
+                                <div class="relative h-36 sm:h-40 w-full overflow-hidden">
+                                    <img src="imagenes/img2.jpeg" alt="" class="w-full h-full object-cover">
+                                    <span class="absolute top-2.5 left-2.5 bg-amber-500 text-slate-950 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                                        Familia
+                                    </span>
+                                </div>
+                                <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">Domingo • 09:30 AM</p>
+                                        <h3 class="text-base sm:text-lg font-bold text-white mb-1.5">Escuela Dominical y Familias</h3>
+                                        <p class="text-slate-200 text-xs leading-relaxed">
+                                            Un encuentro pensado para edificar el hogar con la Palabra de Dios y comunión fraternal.
+                                        </p>
+                                    </div>
+                                    <p class="mt-3 pt-2.5 border-t border-white/10 text-[11px] font-medium text-amber-200/90">
+                                        IPUC HDS · Todos invitados
+                                    </p>
+                                </div>
+                            </article>
+
+                            <article class="tarjeta-evento w-64 sm:w-80 shrink-0 bg-indigo-950/75 backdrop-blur-md border border-white/15 rounded-2xl overflow-hidden shadow-xl flex flex-col" aria-hidden="true">
+                                <div class="relative h-36 sm:h-40 w-full overflow-hidden">
+                                    <img src="imagenes/imgnacer.png" alt="" class="w-full h-full object-cover bg-white">
+                                    <span class="absolute top-2.5 left-2.5 bg-amber-500 text-slate-950 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                                        Formación
+                                    </span>
+                                </div>
+                                <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">Sábado • 06:30 PM</p>
+                                        <h3 class="text-base sm:text-lg font-bold text-white mb-1.5">Encuentro de Discipulado</h3>
+                                        <p class="text-slate-200 text-xs leading-relaxed">
+                                            Crece en el conocimiento bíblico y camina hacia la excelencia en cada etapa.
+                                        </p>
+                                    </div>
+                                    <p class="mt-3 pt-2.5 border-t border-white/10 text-[11px] font-medium text-amber-200/90">
+                                        IPUC HDS · Salones de formación
+                                    </p>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Flecha Derecha (Adelante) -->
+                    <button type="button" id="btnEventoSiguiente" aria-label="Siguiente evento"
+                            class="hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-indigo-950/90 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-400/50 shadow-xl transition shrink-0 ml-3 z-20 cursor-pointer">
+                        <span class="text-xl font-bold leading-none">&#8594;</span>
+                    </button>
+                </div>
+
+                <!-- Flechas visibles también en pantallas pequeñas (móvil) -->
+                <div class="flex sm:hidden items-center justify-center gap-4 mt-4">
+                    <button type="button" id="btnEventoAnteriorMovil" aria-label="Evento anterior"
+                            class="flex items-center justify-center w-10 h-10 rounded-full bg-indigo-950/90 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-400/50 shadow-lg transition cursor-pointer">
+                        <span class="text-lg font-bold leading-none">&#8592;</span>
+                    </button>
+                    <button type="button" id="btnEventoSiguienteMovil" aria-label="Siguiente evento"
+                            class="flex items-center justify-center w-10 h-10 rounded-full bg-indigo-950/90 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-400/50 shadow-lg transition cursor-pointer">
+                        <span class="text-lg font-bold leading-none">&#8594;</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. NOSOTROS / BIENVENIDA -->
+    <section id="nosotros" class="py-16 md:py-20 max-w-6xl mx-auto px-4">
+        <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+            <div class="rounded-2xl overflow-hidden shadow-xl">
+                <!-- Reemplaza por tu foto local: src="imagenes/..." -->
+                <img src="imagenes/casa2.JPG" 
+                     alt="Comunidad" class="w-full h-64 sm:h-80 md:h-96 object-cover">
+            </div>
+            <div>
+                <h2 class="text-amber-600 font-semibold uppercase tracking-wider text-xs sm:text-sm mb-2">Quiénes Somos</h2>
+                <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold text-indigo-950 mb-4 md:mb-6">Una iglesia que está en el templo y en las casas</h3>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+                    Creemos que la iglesia no es un edificio, sino una familia. Nuestro deseo es que cada persona experimente el amor transformador de Cristo en un ambiente cálido, cercano y lleno de vida.
+                </p>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                    Contamos con espacios diseñados especialmente para niños, jóvenes y matrimonios, donde todos pueden crecer espiritualmente.
+                </p>
+                <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-200">
+                    <div>
+                        <span class="block text-xl sm:text-2xl font-bold text-indigo-900">Salvación en mi hogar</span>
+                        <span class="text-xs sm:text-sm text-slate-500">Proyecto</span>
+                    </div>
+                    <div>
+                        <span class="block text-xl sm:text-2xl font-bold text-indigo-900">IPUC</span>
+                        <span class="text-xs sm:text-sm text-slate-500">HDS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Línea divisoria azul oscuro -->
+    <div class="max-w-6xl mx-auto px-4">
+        <hr class="border-t-2 border-indigo-950">
+    </div>
+
+    <!-- 2. NUESTRO DISCIPULADO (FLIP CARDS + BURBUJA DE TESTIMONIOS) -->
+    <section id="discipulado" class="py-16 md:py-20 max-w-6xl mx-auto px-4">
+        <div class="relative flex flex-col md:flex-row items-center justify-center mb-10 md:mb-12 min-h-[140px]">
+            <!-- Burbuja de video en la esquina superior izquierda -->
+            <div class="mb-6 md:mb-0 md:absolute md:left-0 md:top-1/2 md:-translate-y-1/2 flex flex-col items-center">
+                <div class="video-burbuja w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 bg-indigo-950 relative">
+                    <video controls preload="metadata" poster="imagenes/img2.jpeg" class="w-full h-full object-cover">
+                        <source src="videos/testimonios.mp4" type="video/mp4">
+                        Tu navegador no soporta la reproducción de video HTML5.
+                    </video>
+                </div>
+                <span class="mt-2 text-[11px] font-bold uppercase tracking-wider text-amber-600">
+                    Testimonios
+                </span>
+            </div>
+
+            <!-- Título centrado de la sección -->
+            <div class="text-center">
+                <h3 class="text-2xl sm:text-3xl font-bold text-indigo-950">Nuestro Discipulado</h3>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">Caminando hacia la excelencia</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4 w-full">
+            <!-- NIVEL NACER -->
+            <div class="flip-card h-60 sm:h-64 w-full cursor-pointer">
+                <div class="flip-card-inner rounded-xl shadow-md">
+                    <div class="flip-card-front bg-white rounded-xl p-2.5 sm:p-3 flex flex-col justify-between items-center border border-slate-100">
+                        <img src="imagenes/imgnacer.png" alt="Nivel Nacer" class="w-full h-40 sm:h-48 object-contain">
+                        <span class="text-[10px] sm:text-[11px] font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full text-center">
+                            Coloca el mouse aquí
+                        </span>
+                    </div>
+                    <div class="flip-card-back bg-indigo-950 text-white rounded-xl p-3.5 sm:p-5 flex flex-col justify-center text-center border border-indigo-800 overflow-y-auto">
+                        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">Nivel 1</span>
+                        <h4 class="text-sm sm:text-lg font-bold mb-1.5 sm:mb-2">Nivel Nacer</h4>
+                        <p class="text-[11px] sm:text-sm text-slate-200 leading-snug sm:leading-relaxed">
+                            <!-- PEGA AQUÍ EL CONTENIDO DE NIVEL NACER -->
+                            Contenido del Nivel Nacer.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NIVEL CRECER -->
+            <div class="flip-card h-60 sm:h-64 w-full cursor-pointer">
+                <div class="flip-card-inner rounded-xl shadow-md">
+                    <div class="flip-card-front bg-white rounded-xl p-2.5 sm:p-3 flex flex-col justify-between items-center border border-slate-100">
+                        <img src="imagenes/imgcrecer.png" alt="Nivel Crecer" class="w-full h-40 sm:h-48 object-contain">
+                        <span class="text-[10px] sm:text-[11px] font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full text-center">
+                            Coloca el mouse aquí
+                        </span>
+                    </div>
+                    <div class="flip-card-back bg-indigo-950 text-white rounded-xl p-3.5 sm:p-5 flex flex-col justify-center text-center border border-indigo-800 overflow-y-auto">
+                        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">Nivel 2</span>
+                        <h4 class="text-sm sm:text-lg font-bold mb-1.5 sm:mb-2">Nivel Crecer</h4>
+                        <p class="text-[11px] sm:text-sm text-slate-200 leading-snug sm:leading-relaxed">
+                            <!-- PEGA AQUÍ EL CONTENIDO DE NIVEL CRECER -->
+                            Contenido del Nivel Crecer.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NIVEL MADURAR -->
+            <div class="flip-card h-60 sm:h-64 w-full cursor-pointer">
+                <div class="flip-card-inner rounded-xl shadow-md">
+                    <div class="flip-card-front bg-white rounded-xl p-2.5 sm:p-3 flex flex-col justify-between items-center border border-slate-100">
+                        <img src="imagenes/imgmadurar.png" alt="Nivel Madurar" class="w-full h-40 sm:h-48 object-contain">
+                        <span class="text-[10px] sm:text-[11px] font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full text-center">
+                            Coloca el mouse aquí
+                        </span>
+                    </div>
+                    <div class="flip-card-back bg-indigo-950 text-white rounded-xl p-3.5 sm:p-5 flex flex-col justify-center text-center border border-indigo-800 overflow-y-auto">
+                        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">Nivel 3</span>
+                        <h4 class="text-sm sm:text-lg font-bold mb-1.5 sm:mb-2">Nivel Madurar</h4>
+                        <p class="text-[11px] sm:text-sm text-slate-200 leading-snug sm:leading-relaxed">
+                            <!-- PEGA AQUÍ EL CONTENIDO DE NIVEL MADURAR -->
+                            Contenido del Nivel Madurar.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NIVEL MULTIPLICAR -->
+            <div class="flip-card h-60 sm:h-64 w-full cursor-pointer">
+                <div class="flip-card-inner rounded-xl shadow-md">
+                    <div class="flip-card-front bg-white rounded-xl p-2.5 sm:p-3 flex flex-col justify-between items-center border border-slate-100">
+                        <img src="imagenes/imgmultiplicar.png" alt="Nivel Multiplicar" class="w-full h-40 sm:h-48 object-contain">
+                        <span class="text-[10px] sm:text-[11px] font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full text-center">
+                            Coloca el mouse aquí
+                        </span>
+                    </div>
+                    <div class="flip-card-back bg-indigo-950 text-white rounded-xl p-3.5 sm:p-5 flex flex-col justify-center text-center border border-indigo-800 overflow-y-auto">
+                        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">Nivel 4</span>
+                        <h4 class="text-sm sm:text-lg font-bold mb-1.5 sm:mb-2">Nivel Multiplicar</h4>
+                        <p class="text-[11px] sm:text-sm text-slate-200 leading-snug sm:leading-relaxed">
+                            <!-- PEGA AQUÍ EL CONTENIDO DE NIVEL MULTIPLICAR -->
+                            Contenido del Nivel Multiplicar.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. HORARIOS DE REUNIÓN -->
+    <section id="horarios" class="py-16 md:py-20 bg-indigo-950 text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+                <h2 class="text-amber-400 font-semibold uppercase tracking-wider text-xs sm:text-sm mb-2">Nuestros Encuentros</h2>
+                <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold">Acompáñanos esta semana</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+                <!-- Tarjeta 1 -->
+                <div class="bg-indigo-900/50 border border-indigo-800 p-6 sm:p-8 rounded-2xl hover:border-amber-500/50 transition">
+                    <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-xl flex items-center justify-center text-2xl mb-5">
+                        📖
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Servicios Jueves</h4>
+                    <p class="text-amber-400 font-semibold mb-3">Jueves • 07:00 pm</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Un tiempo de alabanza y palabra de Dios.
+                    </p>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="bg-indigo-900/50 border border-indigo-800 p-6 sm:p-8 rounded-2xl hover:border-amber-500/50 transition">
+                    <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-xl flex items-center justify-center text-2xl mb-5">
+                        📖
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Servicios sábados</h4>
+                    <p class="text-amber-400 font-semibold mb-3">Sábado • 06:30 PM</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Un tiempo de alabanza y palabra de Dios.
+                    </p>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="bg-indigo-900/50 border border-indigo-800 p-6 sm:p-8 rounded-2xl hover:border-amber-500/50 transition">
+                    <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-xl flex items-center justify-center text-2xl mb-5">
+                        ☀️
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Servicios Dominicales</h4>
+                    <p class="text-amber-400 font-semibold mb-3">Dominogs • 09:30 AM</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                       Un tiempo de alabanza, palabra de Dios y comunion en familia.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. UBICACIÓN Y MAPA -->
+    <section id="ubicacion" class="py-16 md:py-20 bg-slate-100">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden grid md:grid-cols-5">
+                <div class="p-6 sm:p-8 md:p-12 md:col-span-2 flex flex-col justify-center">
+                    <h2 class="text-amber-600 font-semibold uppercase tracking-wider text-xs sm:text-sm mb-2">Cómo llegar</h2>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-indigo-950 mb-6">Visitanos</h3>
+                    
+                    <div class="space-y-4 text-slate-600 text-sm sm:text-base mb-8">
+                        <p class="flex items-start gap-3">
+                            <span class="text-xl">📍</span>
+                            <span><strong>Dirección:</strong><br>Diagonal 30, transversal 9a , soacha - cundinamarca</span>
+                        </p>
+                        <p class="flex items-start gap-3">
+                            <span class="text-xl">📱</span>
+                            <span><strong>WhatsApp / Teléfono:</strong><br>+57 323 286 80 01</span>
+                        </p>
+                        <p class="flex items-start gap-3">
+                            <span class="text-xl">✉️</span>
+                            <span><strong>Correo:</strong><br>ipuchds@gmail.com</span>
+                        </p>
+                    </div>
+
+                    <!-- Botón directo a WhatsApp -->
+                    <a href="https://wa.me/573232868001?text=Hola,%20me%20gustaría%20recibir%20información%20sobre%20la%20iglesia" 
+                       target="_blank"
+                       class="bg-emerald-600 text-white text-center font-semibold py-3.5 px-6 rounded-xl hover:bg-emerald-500 transition shadow-md">
+                        Escríbenos por WhatsApp
+                    </a>
+                </div>
+
+                <!-- MAPA DE GOOGLE MAPS RESPONSIVO -->
+                <div class="md:col-span-3 min-h-[320px] md:min-h-[450px] w-full">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3977.042023788011!2d-74.21146362534357!3d4.586480195388109!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9fb6f58de5dd%3A0x69a0a757aa04d02a!2sIPUC%20HDS!5e0!3m2!1ses-419!2sco!4v1796183315646!5m2!1ses-419!2sco"
+                            class="w-full h-full min-h-[320px] md:min-h-[450px]"
+                            style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-slate-900 text-slate-400 py-10 text-center text-xs sm:text-sm px-4">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-white font-semibold text-base mb-2">IPUC HDS</p>
+            <p>© 2026 Todos los derechos reservados. Construido con fe y amor.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menú desplegable para celular
+        (function () {
+            const btnMenu = document.getElementById('btnMenuMovil');
+            const panelMenu = document.getElementById('menuMovil');
+            const iconoMenu = document.getElementById('iconoMenuMovil');
+            const enlacesMovil = document.querySelectorAll('.enlace-movil');
+
+            if (!btnMenu || !panelMenu) return;
+
+            function alternarMenu(forzarCerrar) {
+                const estaAbierto = !panelMenu.classList.contains('hidden');
+                const abrir = forzarCerrar ? false : !estaAbierto;
+
+                panelMenu.classList.toggle('hidden', !abrir);
+                btnMenu.setAttribute('aria-expanded', String(abrir));
+                if (iconoMenu) {
+                    iconoMenu.innerHTML = abrir ? '&times;' : '&#9776;';
+                }
+            }
+
+            btnMenu.addEventListener('click', () => alternarMenu(false));
+            enlacesMovil.forEach((enlace) => {
+                enlace.addEventListener('click', () => alternarMenu(true));
+            });
+        })();
+
+        // Giro táctil en celular para tarjetas Flip Card
+        (function () {
+            const tarjetasFlip = document.querySelectorAll('.flip-card');
+            tarjetasFlip.forEach((tarjeta) => {
+                tarjeta.addEventListener('click', function () {
+                    if (window.matchMedia('(hover: none)').matches) {
+                        this.classList.toggle('volteada');
+                    }
+                });
+            });
+        })();
+
+        // Carrusel automático y manual de Próximos Eventos
+        (function () {
+            const pista = document.getElementById('pistaEventos');
+            const viewport = document.getElementById('carruselEventosViewport');
+            const btnPrev = document.getElementById('btnEventoAnterior');
+            const btnNext = document.getElementById('btnEventoSiguiente');
+            const btnPrevMovil = document.getElementById('btnEventoAnteriorMovil');
+            const btnNextMovil = document.getElementById('btnEventoSiguienteMovil');
+
+            if (!pista || !viewport) return;
+
+            let temporizadorReanudar = null;
+            let desplazamientoManual = 0;
+
+            function obtenerPasoTarjeta() {
+                const primeraTarjeta = pista.querySelector('.tarjeta-evento');
+                if (!primeraTarjeta) return 340;
+                const ancho = primeraTarjeta.getBoundingClientRect().width;
+                const espacioGap = window.innerWidth < 640 ? 16 : 20;
+                return ancho + espacioGap;
+            }
+
+            function pausarTemporalmente() {
+                pista.classList.add('pausado');
+                clearTimeout(temporizadorReanudar);
+                temporizadorReanudar = setTimeout(() => {
+                    pista.classList.remove('pausado');
+                }, 4000);
+            }
+
+            function moverEventos(direccion) {
+                pausarTemporalmente();
+
+                const paso = obtenerPasoTarjeta();
+                const anchoTotalPista = pista.scrollWidth / 2;
+
+                // Calcula la posición actual visual si está animando
+                const estiloActual = window.getComputedStyle(pista).transform;
+                let txActual = desplazamientoManual;
+
+                if (estiloActual && estiloActual !== 'none') {
+                    const matriz = new DOMMatrix(estiloActual);
+                    txActual = matriz.m41;
+                }
+
+                // Detenemos animación CSS temporalmente para fijar desplazamiento manual suave
+                pista.style.animation = 'none';
+                desplazamientoManual = txActual + (direccion * paso);
+
+                // Ajusta límites para evitar quedar en blanco
+                if (desplazamientoManual > 0) {
+                    desplazamientoManual = -Math.max(0, anchoTotalPista - paso);
+                } else if (Math.abs(desplazamientoManual) >= anchoTotalPista) {
+                    desplazamientoManual = 0;
+                }
+
+                pista.style.transition = 'transform 0.35s ease';
+                pista.style.transform = `translateX(${desplazamientoManual}px)`;
+
+                // Reactiva animación automática tras la pausa
+                clearTimeout(temporizadorReanudar);
+                temporizadorReanudar = setTimeout(() => {
+                    pista.style.transition = '';
+                    pista.style.transform = '';
+                    pista.style.animation = '';
+                    pista.classList.remove('pausado');
+                }, 4000);
+            }
+
+            [btnPrev, btnPrevMovil].forEach((btn) => {
+                if (btn) btn.addEventListener('click', () => moverEventos(1));
+            });
+
+            [btnNext, btnNextMovil].forEach((btn) => {
+                if (btn) btn.addEventListener('click', () => moverEventos(-1));
+            });
+        })();
+    </script>
+
+</body>
+</html>

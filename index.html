@@ -424,7 +424,6 @@
             <div class="grid md:grid-cols-3 gap-6 md:gap-8">
                 <!-- Tarjeta 1 (Imagen de fondo) -->
                 <div class="relative overflow-hidden border border-indigo-800 p-6 sm:p-8 rounded-2xl hover:border-amber-500/50 transition min-h-[240px] flex flex-col justify-end">
-                    <!-- Cambia 'imagenes/TU-IMAGEN.jpg' por el nombre exacto de tu imagen en la carpeta imagenes/ -->
                     <img src="imagenes/ig.jpeg" alt="Servicios Jueves"
                          class="absolute inset-0 w-full h-full object-cover z-0">
                     <div class="absolute inset-0 bg-indigo-950/75 z-10"></div>
@@ -516,6 +515,12 @@
             <p>© 2026 Todos los derechos reservados. Juan Diego V.</p>
         </div>
     </footer>
+
+    <!-- MÚSICA DE FONDO -->
+    <audio id="musicaFondo" loop preload="auto">
+        <!-- Si 'instrumental.mp3' está en una subcarpeta (ej. audio/), cambia la ruta a 'audio/instrumental.mp3' -->
+        <source src="audio/instrumental.mp3" type="audio/mpeg">
+    </audio>
 
     <script>
         // Evitar que al recargar la página quede desplazada en una sección intermedia
@@ -671,6 +676,67 @@
                 contenedor.innerHTML = nivel.lecciones
                     .map((leccion) => `<span class="block">${leccion}</span>`)
                     .join("");
+            });
+        })();
+
+        // Música de fondo: volumen bajo, reproducir al entrar y pausar al salir o ver videos
+        (function () {
+            const audioFondo = document.getElementById('musicaFondo');
+            if (!audioFondo) return;
+
+            const VOLUMEN_FONDO = 0.05;
+            audioFondo.volume = VOLUMEN_FONDO;
+
+            let pausadoPorVideo = false;
+
+            function intentarReproducir() {
+                if (pausadoPorVideo || document.hidden) return;
+                audioFondo.volume = VOLUMEN_FONDO;
+                const promesa = audioFondo.play();
+                if (promesa && typeof promesa.catch === 'function') {
+                    promesa.catch(() => {});
+                }
+            }
+
+            window.addEventListener('load', intentarReproducir);
+            ['click', 'touchstart', 'keydown', 'scroll'].forEach((evento) => {
+                document.addEventListener(evento, intentarReproducir, { once: true, passive: true });
+            });
+
+            const videos = document.querySelectorAll('video');
+            videos.forEach((video) => {
+                video.addEventListener('play', () => {
+                    pausadoPorVideo = true;
+                    audioFondo.pause();
+                });
+
+                const reanudarSiCorresponde = () => {
+                    const hayOtroVideoReproduciendo = Array.from(videos).some(
+                        (v) => !v.paused && !v.ended
+                    );
+                    if (!hayOtroVideoReproduciendo) {
+                        pausadoPorVideo = false;
+                        intentarReproducir();
+                    }
+                };
+
+                video.addEventListener('pause', reanudarSiCorresponde);
+                video.addEventListener('ended', reanudarSiCorresponde);
+            });
+
+            function detenerMusicaAlSalir() {
+                audioFondo.pause();
+                audioFondo.currentTime = 0;
+            }
+
+            window.addEventListener('pagehide', detenerMusicaAlSalir);
+            window.addEventListener('beforeunload', detenerMusicaAlSalir);
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    audioFondo.pause();
+                } else if (!pausadoPorVideo) {
+                    intentarReproducir();
+                }
             });
         })();
     </script>

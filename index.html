@@ -678,52 +678,27 @@
             });
         })();
 
-        // Música de fondo ultrabaja con respaldo de GainNode para pistas muy altas
+        // Música de fondo compatible con celular y PC
         (function () {
             const audioFondo = document.getElementById('musicaFondo');
             if (!audioFondo) return;
 
-            const VOLUMEN_ELEMENTO = 0.15;
-            const GANANCIA_EXTRA = 0.25; // Ajusta entre 0.001 y 0.005 si deseas más o menos suavidad
-            audioFondo.volume = VOLUMEN_ELEMENTO;
+            const VOLUMEN_FONDO = 0.06; // Ajusta entre 0.03 y 0.12 según se escuche en el celular
+            audioFondo.volume = VOLUMEN_FONDO;
 
-            let contextoAudio = null;
-            let nodoGanancia = null;
             let pausadoPorVideo = false;
 
-            function configurarGananciaSuave() {
-                if (contextoAudio) return;
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
-
-                try {
-                    contextoAudio = new AudioCtx();
-                    const fuente = contextoAudio.createMediaElementSource(audioFondo);
-                    nodoGanancia = contextoAudio.createGain();
-                    nodoGanancia.gain.value = GANANCIA_EXTRA;
-                    fuente.connect(nodoGanancia);
-                    nodoGanancia.connect(contextoAudio.destination);
-                } catch (_) {
-                    // Si el navegador restringe el contexto de audio, se mantiene audioFondo.volume
-                }
-            }
-
-            function intentarReproducir() {
+            function reproducirConInteraccion() {
                 if (pausadoPorVideo || document.hidden) return;
-                configurarGananciaSuave();
-                if (contextoAudio && contextoAudio.state === 'suspended') {
-                    contextoAudio.resume().catch(() => {});
-                }
-                audioFondo.volume = VOLUMEN_ELEMENTO;
+                audioFondo.volume = VOLUMEN_FONDO;
                 const promesa = audioFondo.play();
                 if (promesa && typeof promesa.catch === 'function') {
                     promesa.catch(() => {});
                 }
             }
 
-            window.addEventListener('load', intentarReproducir);
-            ['click', 'touchstart', 'keydown', 'scroll'].forEach((evento) => {
-                document.addEventListener(evento, intentarReproducir, { once: true, passive: true });
+            ['click', 'touchend', 'touchstart', 'keydown'].forEach((evento) => {
+                document.addEventListener(evento, reproducirConInteraccion, { passive: true });
             });
 
             const videos = document.querySelectorAll('video');
@@ -739,7 +714,7 @@
                     );
                     if (!hayOtroVideoReproduciendo) {
                         pausadoPorVideo = false;
-                        intentarReproducir();
+                        reproducirConInteraccion();
                     }
                 };
 
@@ -758,7 +733,7 @@
                 if (document.hidden) {
                     audioFondo.pause();
                 } else if (!pausadoPorVideo) {
-                    intentarReproducir();
+                    reproducirConInteraccion();
                 }
             });
         })();

@@ -2,6 +2,7 @@
 <html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
+    <script src="js/discipulado-data.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IPUC HDS</title>
     <!-- Tailwind CSS para diseño moderno y rápido -->
@@ -348,9 +349,7 @@
                     <div class="flip-card-back bg-indigo-950 text-white rounded-xl p-3.5 sm:p-5 flex flex-col justify-center text-center border border-indigo-800 overflow-y-auto">
                         <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">Nivel 1</span>
                         <h4 class="text-sm sm:text-lg font-bold mb-1.5 sm:mb-2">Nivel Nacer</h4>
-                        <p class="text-[11px] sm:text-sm text-slate-200 leading-snug sm:leading-relaxed">
-                            <!-- PEGA AQUÍ EL CONTENIDO DE NIVEL NACER -->
-                            Contenido del Nivel Nacer.
+                        <p id="contenido-nacer" class="text-[11px] sm:text-sm text-slate-200 leading-snug sm:leading-relaxed text-left space-y-1"></p>
                         </p>
                     </div>
                 </div>
@@ -389,8 +388,7 @@
                         <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">Nivel 3</span>
                         <h4 class="text-sm sm:text-lg font-bold mb-1.5 sm:mb-2">Nivel Madurar</h4>
                         <p class="text-[11px] sm:text-sm text-slate-200 leading-snug sm:leading-relaxed">
-                            <!-- PEGA AQUÍ EL CONTENIDO DE NIVEL MADURAR -->
-                            Contenido del Nivel Madurar.
+                            <!-- PEGA AQUÍ EL CONTENIDO DE NIVEL MADURAR --> 
                         </p>
                     </div>
                 </div>
@@ -427,16 +425,23 @@
             </div>
 
             <div class="grid md:grid-cols-3 gap-6 md:gap-8">
-                <!-- Tarjeta 1 -->
-                <div class="bg-indigo-900/50 border border-indigo-800 p-6 sm:p-8 rounded-2xl hover:border-amber-500/50 transition">
-                    <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-xl flex items-center justify-center text-2xl mb-5">
-                        📖
+                <!-- Tarjeta 1 (Imagen de fondo) -->
+                <div class="relative overflow-hidden border border-indigo-800 p-6 sm:p-8 rounded-2xl hover:border-amber-500/50 transition min-h-[240px] flex flex-col justify-end">
+                    <!-- Cambia 'imagenes/TU-IMAGEN.jpg' por el nombre exacto de tu imagen en la carpeta imagenes/ -->
+                    <img src="imagenes/ig.jpeg" alt="Servicios Jueves"
+                         class="absolute inset-0 w-full h-full object-cover z-0">
+                    <div class="absolute inset-0 bg-indigo-950/75 z-10"></div>
+
+                    <div class="relative z-20">
+                        <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-xl flex items-center justify-center text-2xl mb-5">
+                            📖
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Servicios Jueves</h4>
+                        <p class="text-amber-400 font-semibold mb-3">Jueves • 07:00 pm</p>
+                        <p class="text-slate-200 text-sm leading-relaxed">
+                            Un tiempo de alabanza y palabra de Dios.
+                        </p>
                     </div>
-                    <h4 class="text-xl font-bold mb-2">Servicios Jueves</h4>
-                    <p class="text-amber-400 font-semibold mb-3">Jueves • 07:00 pm</p>
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                        Un tiempo de alabanza y palabra de Dios.
-                    </p>
                 </div>
 
                 <!-- Tarjeta 2 -->
@@ -511,7 +516,7 @@
     <footer class="bg-slate-900 text-slate-400 py-10 text-center text-xs sm:text-sm px-4">
         <div class="max-w-6xl mx-auto">
             <p class="text-white font-semibold text-base mb-2">IPUC HDS</p>
-            <p>© 2026 Todos los derechos reservados. Juan Diego Villadiego.</p>
+            <p>© 2026 Todos los derechos reservados. Juan Diego V.</p>
         </div>
     </footer>
 
@@ -646,6 +651,21 @@
                 if (btn) btn.addEventListener('click', () => moverEventos(-1));
             });
         })();
+// Cargar contenido de Discipulado desde js/discipulado-data.js
+(function () {
+    const datos = window.DISCIPULADO_NIVELES;
+    if (!datos) return;
+
+    Object.entries(datos).forEach(([clave, nivel]) => {
+        const contenedor = document.getElementById(`contenido-${clave}`);
+        if (!contenedor || !Array.isArray(nivel.lecciones)) return;
+
+        contenedor.innerHTML = nivel.lecciones
+            .map((leccion) => `<span class="block">${leccion}</span>`)
+            .join("");
+    });
+})();
+
     </script>
 
 </body>

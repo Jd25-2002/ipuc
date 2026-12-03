@@ -21,7 +21,12 @@ window.DISCIPULADO_NIVELES = {
         titulo: "Nivel Madurar",
         lecciones: [
             "Lección 1. El fruto del espíritu.",
-            "Lección 2. Carácter cristiano"
+            "Lección 2. Santidad y actitudes correctas.",
+            "Lección 3. La unidad de la santidad.",
+            "lección 4. Definiendo la santidad.",
+            "Lección 5. Por dentro y por fuera.",
+            "Lección 6. Por causa de los angeles.",
+            "Lección 7. Reflejando su imagen."
         ]
     },
     multiplicar: {

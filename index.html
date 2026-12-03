@@ -518,7 +518,6 @@
 
     <!-- MÚSICA DE FONDO -->
     <audio id="musicaFondo" loop preload="auto">
-        <!-- Si 'instrumental.mp3' está en una subcarpeta (ej. audio/), cambia la ruta a 'audio/instrumental.mp3' -->
         <source src="audio/instrumental.mp3" type="audio/mpeg">
     </audio>
 
@@ -679,19 +678,43 @@
             });
         })();
 
-        // Música de fondo: volumen bajo, reproducir al entrar y pausar al salir o ver videos
+        // Música de fondo ultrabaja con respaldo de GainNode para pistas muy altas
         (function () {
             const audioFondo = document.getElementById('musicaFondo');
             if (!audioFondo) return;
 
-            const VOLUMEN_FONDO = 0.01;
-            audioFondo.volume = VOLUMEN_FONDO;
+            const VOLUMEN_ELEMENTO = 0.01;
+            const GANANCIA_EXTRA = 0.003; // Ajusta entre 0.001 y 0.005 si deseas más o menos suavidad
+            audioFondo.volume = VOLUMEN_ELEMENTO;
 
+            let contextoAudio = null;
+            let nodoGanancia = null;
             let pausadoPorVideo = false;
+
+            function configurarGananciaSuave() {
+                if (contextoAudio) return;
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+
+                try {
+                    contextoAudio = new AudioCtx();
+                    const fuente = contextoAudio.createMediaElementSource(audioFondo);
+                    nodoGanancia = contextoAudio.createGain();
+                    nodoGanancia.gain.value = GANANCIA_EXTRA;
+                    fuente.connect(nodoGanancia);
+                    nodoGanancia.connect(contextoAudio.destination);
+                } catch (_) {
+                    // Si el navegador restringe el contexto de audio, se mantiene audioFondo.volume
+                }
+            }
 
             function intentarReproducir() {
                 if (pausadoPorVideo || document.hidden) return;
-                audioFondo.volume = VOLUMEN_FONDO;
+                configurarGananciaSuave();
+                if (contextoAudio && contextoAudio.state === 'suspended') {
+                    contextoAudio.resume().catch(() => {});
+                }
+                audioFondo.volume = VOLUMEN_ELEMENTO;
                 const promesa = audioFondo.play();
                 if (promesa && typeof promesa.catch === 'function') {
                     promesa.catch(() => {});

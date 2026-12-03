@@ -17,16 +17,17 @@
     <!-- NAVEGACIÓN TRANSPARENTE CON TRANSICIÓN AL SCROLL (PC + CELULAR) -->
     <header id="barraNavegacion" class="fixed top-0 left-0 w-full bg-transparent transition-all duration-300 z-50">
         <div class="max-w-6xl mx-auto px-4 py-3.5 md:py-4 flex justify-between items-center">
-            <a href="#" class="text-xl md:text-2xl font-bold text-white flex items-center gap-2 shrink-0 drop-shadow-sm">
+            <a href="#inicio" class="text-xl md:text-2xl font-bold text-white flex items-center gap-2 shrink-0 drop-shadow-sm">
                 <span class="bg-amber-500 text-slate-950 p-1.5 rounded-lg text-sm font-black">✝</span>
                 IPUC HDS
             </a>
 
             <!-- Menú PC -->
-            <nav class="hidden md:flex gap-8 font-medium text-white/90">
+            <nav class="hidden md:flex gap-7 font-medium text-white/90">
                 <a href="#inicio" class="hover:text-amber-300 transition">Inicio</a>
                 <a href="#nosotros" class="hover:text-amber-300 transition">Nosotros</a>
                 <a href="#discipulado" class="hover:text-amber-300 transition">Discipulado</a>
+                <a href="casas.html" class="hover:text-amber-300 transition">Casas</a>
                 <a href="#horarios" class="hover:text-amber-300 transition">Horarios</a>
                 <a href="#ubicacion" class="hover:text-amber-300 transition">Ubicación</a>
             </nav>
@@ -49,6 +50,7 @@
                 <a href="#inicio" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Inicio</a>
                 <a href="#nosotros" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Nosotros</a>
                 <a href="#discipulado" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Discipulado</a>
+                <a href="casas.html" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Casas</a>
                 <a href="#horarios" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Horarios</a>
                 <a href="#ubicacion" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Ubicación</a>
                 <a href="#ubicacion" class="enlace-movil mt-2 bg-amber-500 text-slate-950 text-center py-3 rounded-xl text-sm font-bold hover:bg-amber-400 transition">
@@ -96,7 +98,6 @@
                 <div class="lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 flex flex-col items-center z-20">
                     <div class="video-burbuja w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 bg-indigo-950 relative">
                         <video controls preload="metadata" poster="imagenes/img2.jpeg" class="w-full h-full object-cover">
-                            <!-- Cambia 'videos/portada-derecha.mp4' por el nombre real de tu archivo -->
                             <source src="videos/portada-derecha.mp4" type="video/mp4">
                             Tu navegador no soporta la reproducción de video HTML5.
                         </video>
@@ -149,16 +150,13 @@
 
                     <!-- ZONA DESPLAZABLE DE EVENTOS -->
                     <div class="relative flex items-center flex-1 min-w-0">
-                        <!-- Flecha Izquierda (Atrás) -->
                         <button type="button" id="btnEventoAnterior" aria-label="Evento anterior"
                                 class="hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-indigo-950/90 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-400/50 shadow-xl transition shrink-0 mr-3 z-20 cursor-pointer">
                             <span class="text-xl font-bold leading-none">&#8592;</span>
                         </button>
 
-                        <!-- Contenedor desplazable -->
                         <div id="carruselEventosViewport" class="relative w-full overflow-x-auto no-scrollbar rounded-2xl scroll-smooth">
                             <div id="pistaEventos" class="pista-eventos gap-4 sm:gap-5 py-1">
-                                <!-- GRUPO ORIGINAL DE EVENTOS -->
                                 <article class="tarjeta-evento w-64 sm:w-80 shrink-0 bg-indigo-950/75 backdrop-blur-md border border-white/15 rounded-2xl overflow-hidden shadow-xl flex flex-col">
                                     <div class="relative h-36 sm:h-40 w-full overflow-hidden">
                                         <img src="imagenes/img1.jpeg" alt="Evento 1" class="w-full h-full object-cover">
@@ -222,7 +220,6 @@
                                     </div>
                                 </article>
 
-                                <!-- COPIA DUPLICADA PARA SCROLL CONTINUO SIN CORTES -->
                                 <article class="tarjeta-evento w-64 sm:w-80 shrink-0 bg-indigo-950/75 backdrop-blur-md border border-white/15 rounded-2xl overflow-hidden shadow-xl flex flex-col" aria-hidden="true">
                                     <div class="relative h-36 sm:h-40 w-full overflow-hidden">
                                         <img src="imagenes/img1.jpeg" alt="" class="w-full h-full object-cover">
@@ -288,7 +285,6 @@
                             </div>
                         </div>
 
-                        <!-- Flecha Derecha (Adelante) -->
                         <button type="button" id="btnEventoSiguiente" aria-label="Siguiente evento"
                                 class="hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-indigo-950/90 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-400/50 shadow-xl transition shrink-0 ml-3 z-20 cursor-pointer">
                             <span class="text-xl font-bold leading-none">&#8594;</span>
@@ -296,7 +292,6 @@
                     </div>
                 </div>
 
-                <!-- Flechas visibles también en pantallas pequeñas (móvil) -->
                 <div class="flex sm:hidden items-center justify-center gap-4 mt-4">
                     <button type="button" id="btnEventoAnteriorMovil" aria-label="Evento anterior"
                             class="flex items-center justify-center w-10 h-10 rounded-full bg-indigo-950/90 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-400/50 shadow-lg transition cursor-pointer">
@@ -349,7 +344,6 @@
     <!-- 2. NUESTRO DISCIPULADO (FLIP CARDS + BURBUJA DE TESTIMONIOS) -->
     <section id="discipulado" class="py-16 md:py-20 max-w-6xl mx-auto px-4">
         <div class="relative flex flex-col md:flex-row items-center justify-center mb-10 md:mb-12 min-h-[140px]">
-            <!-- Burbuja de video en la esquina superior izquierda -->
             <div class="mb-6 md:mb-0 md:absolute md:left-0 md:top-1/2 md:-translate-y-1/2 flex flex-col items-center">
                 <div class="video-burbuja w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 bg-indigo-950 relative">
                     <video controls preload="metadata" poster="imagenes/img2.jpeg" class="w-full h-full object-cover">
@@ -362,7 +356,6 @@
                 </span>
             </div>
 
-            <!-- Título centrado de la sección -->
             <div class="text-center">
                 <h3 class="text-2xl sm:text-3xl font-bold text-indigo-950">Nuestro Discipulado</h3>
                 <p class="text-slate-600 text-sm sm:text-base mt-2">Caminando hacia la excelencia</p>
@@ -400,7 +393,6 @@
                         <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-0.5 shrink-0">Nivel 2</span>
                         <h4 class="text-sm sm:text-base font-bold mb-2 shrink-0">Nivel Crecer</h4>
                         <p id="contenido-crecer" class="text-[10px] sm:text-xs text-slate-200 leading-tight sm:leading-snug text-left space-y-1">
-                            <!-- PEGA AQUÍ EL CONTENIDO DE NIVEL CRECER -->
                             Contenido del Nivel Crecer.
                         </p>
                     </div>
@@ -437,7 +429,6 @@
                         <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-0.5 shrink-0">Nivel 4</span>
                         <h4 class="text-sm sm:text-base font-bold mb-2 shrink-0">Nivel Multiplicar</h4>
                         <p id="contenido-multiplicar" class="text-[10px] sm:text-xs text-slate-200 leading-tight sm:leading-snug text-left space-y-1">
-                            <!-- PEGA AQUÍ EL CONTENIDO DE NIVEL MULTIPLICAR -->
                             Contenido del Nivel Multiplicar.
                         </p>
                     </div>
@@ -455,7 +446,6 @@
             </div>
 
             <div class="grid md:grid-cols-3 gap-6 md:gap-8">
-                <!-- Tarjeta 1 (Imagen de fondo) -->
                 <div class="relative overflow-hidden border border-indigo-800 p-6 sm:p-8 rounded-2xl hover:border-amber-500/50 transition min-h-[240px] flex flex-col justify-end">
                     <img src="imagenes/ig.jpeg" alt="Servicios Jueves"
                          class="absolute inset-0 w-full h-full object-cover z-0">
@@ -473,7 +463,6 @@
                     </div>
                 </div>
 
-                <!-- Tarjeta 2 -->
                 <div class="bg-indigo-900/50 border border-indigo-800 p-6 sm:p-8 rounded-2xl hover:border-amber-500/50 transition">
                     <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-xl flex items-center justify-center text-2xl mb-5">
                         📖
@@ -485,7 +474,6 @@
                     </p>
                 </div>
 
-                <!-- Tarjeta 3 -->
                 <div class="bg-indigo-900/50 border border-indigo-800 p-6 sm:p-8 rounded-2xl hover:border-amber-500/50 transition">
                     <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-xl flex items-center justify-center text-2xl mb-5">
                         ☀️
@@ -500,13 +488,12 @@
         </div>
     </section>
 
-     <!-- 4. REDES SOCIALES, UBICACIÓN Y MAPA -->
+    <!-- 4. REDES SOCIALES, UBICACIÓN Y MAPA -->
     <section id="ubicacion" class="py-16 md:py-20 bg-slate-100">
         <div class="max-w-6xl mx-auto px-4">
             <div class="bg-white rounded-3xl shadow-xl overflow-hidden grid lg:grid-cols-12">
-                <!-- LADO IZQUIERDO DIVIDIDO EN DOS: REDES SOCIALES + CÓMO LLEGAR -->
                 <div class="lg:col-span-7 grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
-                    <!-- SUBSECCIÓN 1: REDES SOCIALES (A LA IZQUIERDA) -->
+                    <!-- SUBSECCIÓN 1: REDES SOCIALES -->
                     <div class="p-6 sm:p-8 flex flex-col justify-center bg-slate-50/60">
                         <h2 class="text-amber-600 font-semibold uppercase tracking-wider text-xs sm:text-sm mb-2">Conéctate con nosotros</h2>
                         <h3 class="text-2xl sm:text-3xl font-bold text-indigo-950 mb-3">Redes Sociales</h3>
@@ -515,7 +502,6 @@
                         </p>
 
                         <div class="space-y-3.5">
-                            <!-- Facebook -->
                             <a href="https://www.facebook.com/share/19yns3CFNv/?mibextid=wwXIfr"
                                target="_blank" rel="noopener noreferrer"
                                class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-blue-600/40 hover:shadow-md transition group">
@@ -535,7 +521,6 @@
                                 </span>
                             </a>
 
-                            <!-- Instagram -->
                             <a href="https://www.instagram.com/ipucsoachahds?bqrl=MWc3ZzZyeGNwejFkOA=="
                                target="_blank" rel="noopener noreferrer"
                                class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-pink-600/40 hover:shadow-md transition group">
@@ -555,7 +540,6 @@
                                 </span>
                             </a>
 
-                            <!-- YouTube -->
                             <a href="https://youtube.com/@ipuchds?si=KIm_MNPgWNjF7nes"
                                target="_blank" rel="noopener noreferrer"
                                class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-red-600/40 hover:shadow-md transition group">
@@ -577,7 +561,7 @@
                         </div>
                     </div>
 
-                    <!-- SUBSECCIÓN 2: CÓMO LLEGAR (JUNTO AL MAPA) -->
+                    <!-- SUBSECCIÓN 2: CÓMO LLEGAR -->
                     <div class="p-6 sm:p-8 flex flex-col justify-center">
                         <h2 class="text-amber-600 font-semibold uppercase tracking-wider text-xs sm:text-sm mb-2">Cómo llegar</h2>
                         <h3 class="text-2xl sm:text-3xl font-bold text-indigo-950 mb-6">Visitanos</h3>
@@ -597,7 +581,6 @@
                             </p>
                         </div>
 
-                        <!-- Botón directo a WhatsApp -->
                         <a href="https://wa.me/573232868001?text=Hola,%20me%20gustaría%20recibir%20información%20sobre%20la%20iglesia"
                            target="_blank"
                            class="bg-emerald-600 text-white text-center font-semibold py-3.5 px-6 rounded-xl hover:bg-emerald-500 transition shadow-md">
@@ -616,7 +599,6 @@
         </div>
     </section>
 
-
     <!-- PIE DE PÁGINA -->
     <footer class="bg-slate-900 text-slate-400 py-10 text-center text-xs sm:text-sm px-4">
         <div class="max-w-6xl mx-auto">
@@ -631,7 +613,6 @@
     </audio>
 
     <script>
-        // Evitar que al recargar la página quede desplazada en una sección intermedia
         (function () {
             if ('scrollRestoration' in history) {
                 history.scrollRestoration = 'manual';
@@ -641,7 +622,6 @@
             });
         })();
 
-        // Efecto transparente arriba y fondo semitransparente suave al hacer scroll
         (function () {
             const header = document.getElementById('barraNavegacion');
             if (!header) return;
@@ -660,7 +640,6 @@
             actualizarBarra();
         })();
 
-        // Menú desplegable para celular
         (function () {
             const btnMenu = document.getElementById('btnMenuMovil');
             const panelMenu = document.getElementById('menuMovil');
@@ -686,7 +665,6 @@
             });
         })();
 
-        // Giro táctil en celular para tarjetas Flip Card
         (function () {
             const tarjetasFlip = document.querySelectorAll('.flip-card');
             tarjetasFlip.forEach((tarjeta) => {
@@ -698,7 +676,6 @@
             });
         })();
 
-        // Carrusel automático y manual de Próximos Eventos
         (function () {
             const pista = document.getElementById('pistaEventos');
             const viewport = document.getElementById('carruselEventosViewport');
@@ -772,7 +749,6 @@
             });
         })();
 
-        // Cargar contenido de Discipulado desde js/discipulado-data.js
         (function () {
             const datos = window.DISCIPULADO_NIVELES;
             if (!datos) return;
@@ -787,12 +763,9 @@
             });
         })();
 
-        // Sincronizar tarjeta de Facebook Live con el reloj según horarios fijos
         (function () {
             const URL_PAGINA_FACEBOOK = 'https://www.facebook.com/share/19yns3CFNv/?mibextid=wwXIfr';
 
-            // dia: 0 = Domingo, 4 = Jueves, 6 = Sábado
-            // inicioMin y finMin expresados en minutos desde las 00:00
             const FRANJAS_LIVE = [
                 { dia: 4, inicioMin: 19 * 60, finMin: 21 * 60, etiqueta: 'Jueves · 07:00 PM' },
                 { dia: 6, inicioMin: 18 * 60 + 30, finMin: 20 * 60 + 30, etiqueta: 'Sábado · 06:30 PM' },
@@ -868,12 +841,11 @@
             setInterval(actualizarEstadoEnVivo, 60000);
         })();
 
-        // Música de fondo compatible con celular y PC
         (function () {
             const audioFondo = document.getElementById('musicaFondo');
             if (!audioFondo) return;
 
-            const VOLUMEN_FONDO = 0.05; // Ajusta según qué tan suave o presente quieras el fondo en PC y celular
+            const VOLUMEN_FONDO = 0.10;
             audioFondo.volume = VOLUMEN_FONDO;
 
             let pausadoPorVideo = false;

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casas | IPUC HDS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- NAVEGACIÓN -->
+    <header id="barraNavegacion" class="fixed top-0 left-0 w-full bg-indigo-950/90 backdrop-blur-md shadow-md z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 md:py-4 flex justify-between items-center">
+            <a href="index.html" class="text-xl md:text-2xl font-bold text-white flex items-center gap-2 shrink-0 drop-shadow-sm">
+                <span class="bg-amber-500 text-slate-950 p-1.5 rounded-lg text-sm font-black">✝</span>
+                IPUC HDS
+            </a>
+
+            <!-- Menú PC -->
+            <nav class="hidden md:flex gap-7 font-medium text-white/90">
+                <a href="index.html#inicio" class="hover:text-amber-300 transition">Inicio</a>
+                <a href="index.html#nosotros" class="hover:text-amber-300 transition">Nosotros</a>
+                <a href="index.html#discipulado" class="hover:text-amber-300 transition">Discipulado</a>
+                <a href="casas.html" class="text-amber-300 font-semibold transition">Casas</a>
+                <a href="index.html#horarios" class="hover:text-amber-300 transition">Horarios</a>
+                <a href="index.html#ubicacion" class="hover:text-amber-300 transition">Ubicación</a>
+            </nav>
+
+            <!-- Botón Volver PC -->
+            <a href="index.html" class="hidden md:inline-block bg-amber-500 text-slate-950 px-5 py-2.5 rounded-full text-sm font-bold hover:bg-amber-400 transition shadow-md">
+                Volver al Inicio
+            </a>
+
+            <!-- Botón Menú Celular -->
+            <button type="button" id="btnMenuMovil" aria-label="Abrir menú" aria-expanded="false"
+                    class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-900/80 text-white border border-white/25 hover:bg-indigo-800 transition cursor-pointer">
+                <span id="iconoMenuMovil" class="text-xl leading-none">&#9776;</span>
+            </button>
+        </div>
+
+        <!-- Menú desplegable Celular -->
+        <div id="menuMovil" class="hidden md:hidden bg-indigo-950/95 backdrop-blur-md border-t border-white/15 px-4 py-4 shadow-xl">
+            <nav class="flex flex-col gap-2.5 font-medium text-white">
+                <a href="index.html#inicio" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Inicio</a>
+                <a href="index.html#nosotros" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Nosotros</a>
+                <a href="index.html#discipulado" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Discipulado</a>
+                <a href="casas.html" class="enlace-movil py-2 px-3 rounded-lg bg-white/10 text-amber-300 transition">Casas</a>
+                <a href="index.html#horarios" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Horarios</a>
+                <a href="index.html#ubicacion" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Ubicación</a>
+                <a href="index.html" class="enlace-movil mt-2 bg-amber-500 text-slate-950 text-center py-3 rounded-xl text-sm font-bold hover:bg-amber-400 transition">
+                    Volver al Inicio
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ENCABEZADO DE LA SECCIÓN CASAS -->
+    <section class="relative pt-28 pb-14 md:pt-36 md:pb-20 text-center text-white overflow-hidden">
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="imagenes/casa2.JPG" alt="Nuestras Casas IPUC HDS" class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-indigo-950/80"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4">
+            <span class="inline-block py-1 px-3 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-xs sm:text-sm font-medium mb-4">
+                Salvación en mi hogar
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+                Nuestras 20 Casas
+            </h1>
+            <p class="text-base sm:text-lg text-slate-200 font-light max-w-2xl mx-auto">
+                Encuentra la casa más cercana a tu hogar, conoce a su líder y comunícate directamente para visitarnos.
+            </p>
+        </div>
+    </section>
+
+    <!-- LISTADO DE LAS 20 CASAS -->
+    <main class="py-16 md:py-20 max-w-6xl mx-auto px-4">
+        <div id="gridCasas" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-slate-900 text-slate-400 py-10 text-center text-xs sm:text-sm px-4">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-white font-semibold text-base mb-2">IPUC HDS</p>
+            <p>© 2026 Todos los derechos reservados. Juan Diego V.</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const btnMenu = document.getElementById('btnMenuMovil');
+            const panelMenu = document.getElementById('menuMovil');
+            const iconoMenu = document.getElementById('iconoMenuMovil');
+            const enlacesMovil = document.querySelectorAll('.enlace-movil');
+
+            if (!btnMenu || !panelMenu) return;
+
+            function alternarMenu(forzarCerrar) {
+                const estaAbierto = !panelMenu.classList.contains('hidden');
+                const abrir = forzarCerrar ? false : !estaAbierto;
+
+                panelMenu.classList.toggle('hidden', !abrir);
+                btnMenu.setAttribute('aria-expanded', String(abrir));
+                if (iconoMenu) {
+                    iconoMenu.innerHTML = abrir ? '&times;' : '&#9776;';
+                }
+            }
+
+            btnMenu.addEventListener('click', () => alternarMenu(false));
+            enlacesMovil.forEach((enlace) => {
+                enlace.addEventListener('click', () => alternarMenu(true));
+            });
+        })();
+
+        (function () {
+            const casas = [
+                {
+                    numero: 1,
+                    nombreCasa: "Casa 1",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%201%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Un lugar donde Dios transforma familias."
+                },
+                {
+                    numero: 2,
+                    nombreCasa: "Casa 2",
+                    lider: "Juan Diego Villadiego",
+                    telefono: "3014069398",
+                    whatsappLink: "https://wa.me/573014069398?text=Hola%20Juan%20Diego,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%202%20de%20IPUC%20HDS",
+                    direccion: "Conjunto Portal Amaranto - Torre 1 Apto 610",
+                    detalleLugar: "Conjunto Portal Amaranto · Torre 1 · Apto 610 · Soacha",
+                    imagen: "imagenes/cs2.jpeg",
+                    bienvenida: "Tu nuevo hogar."
+                },
+                {
+                    numero: 3,
+                    nombreCasa: "Casa 3",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%203%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Puertas abiertas para compartir la Palabra."
+                },
+                {
+                    numero: 4,
+                    nombreCasa: "Casa 4",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%204%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Comunión, oración y amor en familia."
+                },
+                {
+                    numero: 5,
+                    nombreCasa: "Casa 5",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%205%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Hay un espacio especial esperándote."
+                },
+                {
+                    numero: 6,
+                    nombreCasa: "Casa 6",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%206%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Caminando juntos en fe y esperanza."
+                },
+                {
+                    numero: 7,
+                    nombreCasa: "Casa 7",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%207%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Un refugio de paz en tu sector."
+                },
+                {
+                    numero: 8,
+                    nombreCasa: "Casa 8",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%208%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Bienvenido a crecer en la Palabra."
+                },
+                {
+                    numero: 9,
+                    nombreCasa: "Casa 9",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%209%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Salvación en tu hogar cada semana."
+                },
+                {
+                    numero: 10,
+                    nombreCasa: "Casa 10",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%2010%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Una familia unida en Cristo."
+                },
+                {
+                    numero: 11,
+                    nombreCasa: "Casa 11",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%2011%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Siempre hay un lugar para ti."
+                },
+                {
+                    numero: 12,
+                    nombreCasa: "Casa 12",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%2012%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Encuentros que edifican tu vida."
+                },
+                {
+                    numero: 13,
+                    nombreCasa: "Casa 13",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%2013%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Oración y amistad verdadera."
+                },
+                {
+                    numero: 14,
+                    nombreCasa: "Casa 14",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%2014%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Cerca de ti para servirte."
+                },
+                {
+                    numero: 15,
+                    nombreCasa: "Casa 15",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%2015%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Un hogar lleno de presencia de Dios."
+                },
+                {
+                    numero: 16,
+                    nombreCasa: "Casa 16",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%2016%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Construyendo hogares firmes en la fe."
+                },
+                {
+                    numero: 17,
+                    nombreCasa: "Casa 17",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%2017%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Te esperamos con los brazos abiertos."
+                },
+                {
+                    numero: 18,
+                    nombreCasa: "Casa 18",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%2018%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "La iglesia en tu barrio y en tu casa."
+                },
+                {
+                    numero: 19,
+                    nombreCasa: "Casa 19",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%2019%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Compartiendo esperanza cada semana."
+                },
+                {
+                    numero: 20,
+                    nombreCasa: "Casa 20",
+                    lider: "Por confirmar",
+                    telefono: "",
+                    whatsappLink: "https://wa.me/573232868001?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20la%20Casa%2020%20de%20IPUC%20HDS",
+                    direccion: "Dirección por confirmar",
+                    detalleLugar: "Barrio / Conjunto / Apto por confirmar",
+                    imagen: "imagenes/casa2.JPG",
+                    bienvenida: "Un lugar de gracia y comunión."
+                }
+            ];
+
+            const gridCasas = document.getElementById('gridCasas');
+            if (!gridCasas) return;
+
+            const iconoUbicacion = `
+                <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+            `;
+
+            const iconoWhatsApp = `
+                <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.27-1.64a11.9 11.9 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.47-8.41zm-8.47 18.34h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.72.97.99-3.63-.24-.37a9.87 9.87 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                </svg>
+            `;
+
+            gridCasas.innerHTML = casas.map((casa) => {
+                const numeroTexto = casa.telefono ? casa.telefono : "Por confirmar";
+                return `
+                    <article class="bg-white rounded-2xl shadow-md hover:shadow-xl transition overflow-hidden border border-slate-200/80 flex flex-col">
+                        <div class="relative h-44 w-full overflow-hidden bg-indigo-950">
+                            <img src="${casa.imagen}" alt="${casa.nombreCasa} - ${casa.lider}" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-indigo-950/90 text-amber-300 border border-amber-400/40 text-xs font-bold px-3 py-1 rounded-full">
+                                ${casa.nombreCasa}
+                            </span>
+                        </div>
+
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-1">
+                                    "${casa.bienvenida}"
+                                </p>
+                                <h4 class="text-lg font-bold text-indigo-950 mb-3">
+                                    Líder: ${casa.lider}
+                                </h4>
+
+                                <div class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+                                    <div class="flex items-start gap-2">
+                                        ${iconoUbicacion}
+                                        <div>
+                                            <p class="font-semibold text-indigo-950">${casa.direccion}</p>
+                                            <p class="text-xs text-slate-500 mt-0.5">${casa.detalleLugar}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-slate-100">
+                                <a href="${casa.whatsappLink}" target="_blank" rel="noopener noreferrer"
+                                   class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold py-2.5 px-3.5 rounded-xl transition shadow-sm">
+                                    ${iconoWhatsApp}
+                                    <span>${numeroTexto}</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        })();
+    </script>
+</body>
+</html>

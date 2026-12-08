@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juegos Bíblicos | IPUC HDS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- NAVEGACIÓN -->
+    <header id="barraNavegacion" class="fixed top-0 left-0 w-full bg-indigo-950/90 backdrop-blur-md shadow-md z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 md:py-4 flex justify-between items-center">
+            <a href="index.html" class="text-xl md:text-2xl font-bold text-white flex items-center gap-2 shrink-0 drop-shadow-sm">
+                <span class="bg-amber-500 text-slate-950 p-1.5 rounded-lg text-sm font-black">✝</span>
+                IPUC HDS
+            </a>
+
+            <!-- Menú PC -->
+            <nav class="hidden md:flex gap-7 font-medium text-white/90">
+                <a href="index.html#inicio" class="hover:text-amber-300 transition">Inicio</a>
+                <a href="index.html#nosotros" class="hover:text-amber-300 transition">Nosotros</a>
+                <a href="index.html#discipulado" class="hover:text-amber-300 transition">Discipulado</a>
+                <a href="casas.html" class="hover:text-amber-300 transition">Casas</a>
+                <a href="juegos.html" class="text-amber-300 font-semibold transition">Juegos</a>
+                <a href="index.html#horarios" class="hover:text-amber-300 transition">Horarios</a>
+                <a href="index.html#ubicacion" class="hover:text-amber-300 transition">Ubicación</a>
+            </nav>
+
+            <!-- Botón Volver PC -->
+            <a href="casas.html" class="hidden md:inline-block bg-amber-500 text-slate-950 px-5 py-2.5 rounded-full text-sm font-bold hover:bg-amber-400 transition shadow-md">
+                Casas de Oración
+            </a>
+
+            <!-- Botón Menú Celular -->
+            <button type="button" id="btnMenuMovil" aria-label="Abrir menú" aria-expanded="false"
+                    class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-900/80 text-white border border-white/25 hover:bg-indigo-800 transition cursor-pointer">
+                <span id="iconoMenuMovil" class="text-xl leading-none">&#9776;</span>
+            </button>
+        </div>
+
+        <!-- Menú desplegable Celular -->
+        <div id="menuMovil" class="hidden md:hidden bg-indigo-950/95 backdrop-blur-md border-t border-white/15 px-4 py-4 shadow-xl">
+            <nav class="flex flex-col gap-2.5 font-medium text-white">
+                <a href="index.html#inicio" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Inicio</a>
+                <a href="index.html#nosotros" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Nosotros</a>
+                <a href="index.html#discipulado" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Discipulado</a>
+                <a href="casas.html" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Casas</a>
+                <a href="juegos.html" class="enlace-movil py-2 px-3 rounded-lg bg-white/10 text-amber-300 transition">Juegos</a>
+                <a href="index.html#horarios" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Horarios</a>
+                <a href="index.html#ubicacion" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Ubicación</a>
+                <a href="index.html" class="enlace-movil mt-2 bg-amber-500 text-slate-950 text-center py-3 rounded-xl text-sm font-bold hover:bg-amber-400 transition">
+                    Volver al Inicio
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ENCABEZADO -->
+    <section class="relative pt-28 pb-14 md:pt-36 md:pb-20 text-white overflow-hidden">
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="imagenes/img2.jpeg" alt="Juegos Bíblicos IPUC HDS" class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-indigo-950/80"></div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-6xl mx-auto px-4 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-xs sm:text-sm font-medium mb-4">
+                10 juegos · 10 preguntas por ronda · 30 rondas (300 preguntas por juego)
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+                Juegos Bíblicos
+            </h1>
+            <p class="text-base sm:text-lg text-slate-200 font-light max-w-2xl mx-auto">
+                Niveles fácil, intermedio y difícil. Al terminar cada ronda de 10 preguntas avanzas a 10 preguntas nuevas hasta completar 30 rondas y volver a empezar.
+            </p>
+        </div>
+    </section>
+
+    <!-- CUADRÍCULA DE 10 TARJETAS DE JUEGOS -->
+    <main class="py-12 md:py-16 max-w-6xl mx-auto px-4">
+        <div id="gridJuegosBiblicos" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start"></div>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-slate-900 text-slate-400 py-10 text-center text-xs sm:text-sm px-4">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-white font-semibold text-base mb-2">IPUC HDS</p>
+            <p>© 2026 Todos los derechos reservados. Juan Diego V.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menú móvil
+        (function () {
+            const btnMenu = document.getElementById('btnMenuMovil');
+            const panelMenu = document.getElementById('menuMovil');
+            const iconoMenu = document.getElementById('iconoMenuMovil');
+            const enlacesMovil = document.querySelectorAll('.enlace-movil');
+
+            if (!btnMenu || !panelMenu) return;
+
+            function alternarMenu(forzarCerrar) {
+                const estaAbierto = !panelMenu.classList.contains('hidden');
+                const abrir = forzarCerrar ? false : !estaAbierto;
+
+                panelMenu.classList.toggle('hidden', !abrir);
+                btnMenu.setAttribute('aria-expanded', String(abrir));
+                if (iconoMenu) {
+                    iconoMenu.innerHTML = abrir ? '&times;' : '&#9776;';
+                }
+            }
+
+            btnMenu.addEventListener('click', () => alternarMenu(false));
+            enlacesMovil.forEach((enlace) => {
+                enlace.addEventListener('click', () => alternarMenu(true));
+            });
+        })();
+
+        // Motor de 10 juegos: 30 rondas x 10 preguntas = 300 preguntas por juego, cíclicas
+        (function () {
+            const TOTAL_RONDAS = 30;
+            const PREGUNTAS_POR_RONDA = 10;
+            const TOTAL_PREGUNTAS_POR_JUEGO = TOTAL_RONDAS * PREGUNTAS_POR_RONDA; // 300
+
+            const DIFICULTADES = ["Fácil", "Intermedio", "Difícil"];
+
+            const CATALOGO_JUEGOS = [
+                { id: "juego-01", numero: "01", icono: "🎯", titulo: "Trivia Bíblica", tema: "conocimiento bíblico general", conceptoA: "Génesis", conceptoB: "Éxodo", conceptoC: "Salmos", personajeA: "Abraham", personajeB: "Moisés", personajeC: "David" },
+                { id: "juego-02", numero: "02", icono: "📖", titulo: "Completa el Versículo", tema: "palabras clave de la Escritura", conceptoA: "fe", conceptoB: "gracia", conceptoC: "verdad", personajeA: "Salmos", personajeB: "Proverbios", personajeC: "Romanos" },
+                { id: "juego-03", numero: "03", icono: "🕵️", titulo: "Adivina el Personaje", tema: "hombres y mujeres de la Biblia", conceptoA: "un llamado de Dios", conceptoB: "una prueba de fe", conceptoC: "una liberación", personajeA: "Josué", personajeB: "Ester", personajeC: "Elías" },
+                { id: "juego-04", numero: "04", icono: "⚖️", titulo: "Verdadero o Falso", tema: "afirmaciones bíblicas", conceptoA: "el Antiguo Testamento", conceptoB: "el Nuevo Testamento", conceptoC: "los Evangelios", personajeA: "Pedro", personajeB: "Pablo", personajeC: "Juan" },
+                { id: "juego-05", numero: "05", icono: "🧩", titulo: "Ordena la Historia", tema: "secuencia de relatos bíblicos", conceptoA: "la creación", conceptoB: "el pacto", conceptoC: "el ministerio de Jesús", personajeA: "Noé", personajeB: "Samuel", personajeC: "Timoteo" },
+                { id: "juego-06", numero: "06", icono: "💬", titulo: "¿Quién lo Dijo?", tema: "palabras y declaraciones bíblicas", conceptoA: "obediencia", conceptoB: "adoración", conceptoC: "confianza", personajeA: "Isaías", personajeB: "Jeremías", personajeC: "Nehemías" },
+                { id: "juego-07", numero: "07", icono: "📚", titulo: "Libros de la Biblia", tema: "división y libros bíblicos", conceptoA: "libros históricos", conceptoB: "libros poéticos", conceptoC: "cartas apostólicas", personajeA: "Rut", personajeB: "Job", personajeC: "Efesios" },
+                { id: "juego-08", icono: "✨", titulo: "Milagros de Jesús", tema: "señales y prodigios del Señor", conceptoA: "sanidad", conceptoB: "provisión", conceptoC: "poder sobre la naturaleza", personajeA: "Bartimeo", personajeB: "Lázaro", personajeC: "la mujer con flujo de sangre" },
+                { id: "juego-09", icono: "🌱", titulo: "Crecimiento y Discipulado", tema: "vida cristiana y formación", conceptoA: "la oración diaria", conceptoB: "el estudio bíblico", conceptoC: "la comunión en casa", personajeA: "un discípulo", personajeB: "un maestro", personajeC: "una familia de fe" },
+                { id: "juego-10", numero: "10", icono: "💡", titulo: "Reto de Sabiduría", tema: "principios y discernimiento bíblico", conceptoA: "mansedumbre", conceptoB: "integridad", conceptoC: "perseverancia", personajeA: "Salomón", personajeB: "José", personajeC: "Daniel" }
+            ];
+
+            function generar300PreguntasParaJuego(juego) {
+                const preguntas = [];
+                for (let i = 1; i <= TOTAL_PREGUNTAS_POR_JUEGO; i++) {
+                    const rondaNum = Math.ceil(i / PREGUNTAS_POR_RONDA);
+                    const idxEnRonda = ((i - 1) % PREGUNTAS_POR_RONDA) + 1;
+                    const dificultad = DIFICULTADES[(i - 1) % DIFICULTADES.length];
+                    const patron = i % 5;
+
+                    let preguntaTexto = "";
+                    let opciones = [];
+                    let correcta = 0;
+
+                    if (patron === 1) {
+                        preguntaTexto = `[Ronda ${rondaNum} · Pregunta ${idxEnRonda}/10] En ${juego.titulo} (${juego.tema}), ¿qué destaca en el caso #${i} relacionado con ${juego.personajeA}?`;
+                        opciones = [
+                            `Confianza y respuesta enfocada en ${juego.conceptoA}`,
+                            `Ignorar el consejo y actuar sin rumbo`,
+                            `Depender solo de la suerte`
+                        ];
+                        correcta = 0;
+                    } else if (patron === 2) {
+                        preguntaTexto = `[Ronda ${rondaNum} · Pregunta ${idxEnRonda}/10] Caso #${i} sobre ${juego.tema}: ¿qué principio acompaña mejor a ${juego.personajeB}?`;
+                        opciones = [
+                            `Un corazón dispuesto a ${juego.conceptoB}`,
+                            `Buscar aprobación humana por encima de Dios`,
+                            `Rendirse ante la primera dificultad`
+                        ];
+                        correcta = 0;
+                    } else if (patron === 3) {
+                        preguntaTexto = `[Ronda ${rondaNum} · Pregunta ${idxEnRonda}/10] En el reto #${i} de ${juego.titulo}, ¿qué elemento se asocia con ${juego.personajeC}?`;
+                        opciones = [
+                            `El rechazo a toda enseñanza`,
+                            `El fortalecimiento mediante ${juego.conceptoC}`,
+                            `La indiferencia hacia la Palabra`
+                        ];
+                        correcta = 1;
+                    } else if (patron === 4) {
+                        preguntaTexto = `[Ronda ${rondaNum} · Pregunta ${idxEnRonda}/10] Reto #${i} (${juego.tema}): ¿cuál es una actitud coherente con la Escritura en este escenario?`;
+                        opciones = [
+                            `Actuar con orgullo y sin oración`,
+                            `Caminar con ${juego.conceptoA} y ${juego.conceptoC}`,
+                            `Guardar rencor y no perdonar`
+                        ];
+                        correcta = 1;
+                    } else {
+                        preguntaTexto = `[Ronda ${rondaNum} · Pregunta ${idxEnRonda}/10] Pregunta #${i} de ${juego.titulo}: ¿qué resume mejor el aprendizaje de este punto?`;
+                        opciones = [
+                            `La Palabra de Dios es inconstante`,
+                            `Las tradiciones humanas superan a Dios`,
+                            `Dios guía y forma a quienes confían en ${juego.conceptoB}`
+                        ];
+                        correcta = 2;
+                    }
+
+                    preguntas.push({
+                        idPregunta: i,
+                        ronda: rondaNum,
+                        numeroEnRonda: idxEnRonda,
+                        dificultad,
+                        pregunta: preguntaTexto,
+                        opciones,
+                        correcta
+                    });
+                }
+                return preguntas;
+            }
+
+            const JUEGOS = CATALOGO_JUEGOS.map((item) => ({
+                ...item,
+                bancoPreguntas: generar300PreguntasParaJuego(item) // 30 rondas x 10 = 300 preguntas
+            }));
+
+            const estados = {};
+            JUEGOS.forEach((juego) => {
+                estados[juego.id] = {
+                    rondaActual: 1,      // 1 a 30 (cíclico)
+                    indicePregunta: 0,   // 0 a 9 (10 preguntas por ronda)
+                    puntosRonda: 0,
+                    respondido: false,
+                    ultimaCorrecta: false,
+                    rondaCompletada: false
+                };
+            });
+
+            function obtenerPreguntasDeRonda(juego, rondaNum) {
+                const inicio = (rondaNum - 1) * PREGUNTAS_POR_RONDA;
+                return juego.bancoPreguntas.slice(inicio, inicio + PREGUNTAS_POR_RONDA);
+            }
+
+            function badgeDificultad(nivel) {
+                if (nivel === "Fácil") {
+                    return "bg-emerald-100 text-emerald-800 border-emerald-200";
+                }
+                if (nivel === "Intermedio") {
+                    return "bg-amber-100 text-amber-800 border-amber-200";
+                }
+                return "bg-indigo-100 text-indigo-900 border-indigo-200";
+            }
+
+            function renderizarTablero(juego) {
+                const st = estados[juego.id];
+                const preguntasRonda = obtenerPreguntasDeRonda(juego, st.rondaActual);
+
+                if (st.rondaCompletada) {
+                    const proximaRonda = st.rondaActual >= TOTAL_RONDAS ? 1 : st.rondaActual + 1;
+                    return `
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 text-center space-y-3">
+                            <p class="text-xs font-bold uppercase tracking-wider text-amber-600">
+                                Ronda ${st.rondaActual} de ${TOTAL_RONDAS} completada
+                            </p>
+                            <h4 class="text-lg font-bold text-indigo-950">
+                                Puntaje de esta ronda: ${st.puntosRonda} de ${PREGUNTAS_POR_RONDA}
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-600">
+                                ${st.rondaActual === TOTAL_RONDAS
+                                    ? "Completaste las 30 rondas (300 preguntas). Al continuar volverás a la Ronda 1."
+                                    : `La siguiente ronda traerá 10 preguntas nuevas (Ronda ${proximaRonda} de ${TOTAL_RONDAS}).`}
+                            </p>
+                            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                                <button type="button" data-avanzar-ronda="${juego.id}"
+                                        class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition cursor-pointer">
+                                    Siguiente ronda (Ronda ${proximaRonda})
+                                </button>
+                                <button type="button" data-repetir-ronda="${juego.id}"
+                                        class="bg-slate-100 hover:bg-slate-200 text-indigo-950 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition cursor-pointer">
+                                    Repetir ronda ${st.rondaActual}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                const actual = preguntasRonda[st.indicePregunta];
+                const opcionesHTML = actual.opciones.map((op, idx) => {
+                    let claseBtn = "bg-white hover:bg-amber-50 text-indigo-950 border-slate-200";
+                    if (st.respondido) {
+                        if (idx === actual.correcta) {
+                            claseBtn = "bg-emerald-600 text-white border-emerald-600 font-bold";
+                        } else {
+                            claseBtn = "bg-slate-100 text-slate-500 border-slate-200 opacity-75";
+                        }
+                    }
+
+                    return `
+                        <button type="button"
+                                data-juego-id="${juego.id}"
+                                data-opcion-idx="${idx}"
+                                ${st.respondido ? "disabled" : ""}
+                                class="btn-opcion-juego w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer disabled:cursor-default ${claseBtn}">
+                            ${op}
+                        </button>
+                    `;
+                }).join("");
+
+                let mensajeEstado = `<span class="text-xs text-slate-500">Elige una opción</span>`;
+                if (st.respondido) {
+                    mensajeEstado = st.ultimaCorrecta
+                        ? `<span class="text-xs sm:text-sm font-extrabold text-emerald-700">¡ Respuesta correcta !</span>`
+                        : `<span class="text-xs sm:text-sm font-extrabold text-rose-700">¡Respuesta incorrecta, lea la biblia !</span>`;
+                }
+
+                return `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                            <div class="flex items-center gap-2">
+                                <span class="text-amber-700 uppercase tracking-wider">
+                                    Ronda ${st.rondaActual}/${TOTAL_RONDAS} · Pregunta ${st.indicePregunta + 1}/${PREGUNTAS_POR_RONDA}
+                                </span>
+                                <span class="px-2 py-0.5 rounded-full border text-[11px] ${badgeDificultad(actual.dificultad)}">
+                                    ${actual.dificultad}
+                                </span>
+                            </div>
+                            <span class="text-indigo-950 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                                Puntos: ${st.puntosRonda}
+                            </span>
+                        </div>
+
+                        <p class="text-sm sm:text-base font-bold text-indigo-950 leading-snug">
+                            ${actual.pregunta}
+                        </p>
+
+                        <div class="space-y-2">
+                            ${opcionesHTML}
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3 pt-1">
+                            ${mensajeEstado}
+                            ${st.respondido ? `
+                                <button type="button" data-siguiente-pregunta="${juego.id}"
+                                        class="shrink-0 bg-indigo-950 hover:bg-indigo-900 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition cursor-pointer">
+                                    ${st.indicePregunta + 1 < PREGUNTAS_POR_RONDA ? "Siguiente pregunta" : "Finalizar ronda"}
+                                </button>
+                            ` : ""}
+                        </div>
+                    </div>
+                `;
+            }
+
+            const gridEl = document.getElementById('gridJuegosBiblicos');
+            if (!gridEl) return;
+
+            gridEl.innerHTML = JUEGOS.map((juego) => `
+                <article class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden transition flex flex-col">
+                    <div class="bg-indigo-950 text-white p-5 sm:p-6 flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-3.5 min-w-0">
+                            <span class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-2xl shrink-0">
+                                ${juego.icono}
+                            </span>
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40">
+                                        Juego #${juego.numero}
+                                    </span>
+                                    <span class="text-[11px] font-medium text-slate-300">
+                                        Fácil · Intermedio · Difícil (${TOTAL_RONDAS} rondas)
+                                    </span>
+                                </div>
+                                <h2 class="text-lg sm:text-xl font-bold text-white leading-snug">
+                                    ${juego.titulo}
+                                </h2>
+                                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                                    10 preguntas por ronda · ${TOTAL_PREGUNTAS_POR_JUEGO} preguntas en total.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between bg-slate-50/70">
+                        <div id="tablero-${juego.id}">
+                            ${renderizarTablero(juego)}
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+
+            function refrescarTablero(juegoId) {
+                const juego = JUEGOS.find((j) => j.id === juegoId);
+                const el = document.getElementById(`tablero-${juegoId}`);
+                if (!juego || !el) return;
+                el.innerHTML = renderizarTablero(juego);
+            }
+
+            gridEl.addEventListener("click", (e) => {
+                const btnOpcion = e.target.closest(".btn-opcion-juego");
+                if (btnOpcion) {
+                    const juegoId = btnOpcion.getAttribute("data-juego-id");
+                    const opcionIdx = Number(btnOpcion.getAttribute("data-opcion-idx"));
+                    const juego = JUEGOS.find((j) => j.id === juegoId);
+                    const st = estados[juegoId];
+                    if (!juego || !st || st.respondido || st.rondaCompletada) return;
+
+                    const preguntasRonda = obtenerPreguntasDeRonda(juego, st.rondaActual);
+                    const actual = preguntasRonda[st.indicePregunta];
+                    st.respondido = true;
+                    st.ultimaCorrecta = opcionIdx === actual.correcta;
+                    if (st.ultimaCorrecta) {
+                        st.puntosRonda += 1;
+                    }
+                    refrescarTablero(juegoId);
+                    return;
+                }
+
+                const btnSiguientePreg = e.target.closest("[data-siguiente-pregunta]");
+                if (btnSiguientePreg) {
+                    const juegoId = btnSiguientePreg.getAttribute("data-siguiente-pregunta");
+                    const st = estados[juegoId];
+                    if (!st) return;
+
+                    if (st.indicePregunta + 1 < PREGUNTAS_POR_RONDA) {
+                        st.indicePregunta += 1;
+                        st.respondido = false;
+                        st.ultimaCorrecta = false;
+                    } else {
+                        st.rondaCompletada = true;
+                    }
+                    refrescarTablero(juegoId);
+                    return;
+                }
+
+                const btnAvanzarRonda = e.target.closest("[data-avanzar-ronda]");
+                if (btnAvanzarRonda) {
+                    const juegoId = btnAvanzarRonda.getAttribute("data-avanzar-ronda");
+                    const st = estados[juegoId];
+                    if (!st) return;
+
+                    st.rondaActual = st.rondaActual >= TOTAL_RONDAS ? 1 : st.rondaActual + 1;
+                    st.indicePregunta = 0;
+                    st.puntosRonda = 0;
+                    st.respondido = false;
+                    st.ultimaCorrecta = false;
+                    st.rondaCompletada = false;
+                    refrescarTablero(juegoId);
+                    return;
+                }
+
+                const btnRepetirRonda = e.target.closest("[data-repetir-ronda]");
+                if (btnRepetirRonda) {
+                    const juegoId = btnRepetirRonda.getAttribute("data-repetir-ronda");
+                    const st = estados[juegoId];
+                    if (!st) return;
+
+                    st.indicePregunta = 0;
+                    st.puntosRonda = 0;
+                    st.respondido = false;
+                    st.ultimaCorrecta = false;
+                    st.rondaCompletada = false;
+                    refrescarTablero(juegoId);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -57,28 +57,47 @@
     </header>
 
     <!-- ENCABEZADO DE LA SECCIÓN CASAS -->
-    <section class="relative pt-28 pb-14 md:pt-36 md:pb-20 text-center text-white overflow-hidden">
+    <section class="relative pt-28 pb-14 md:pt-36 md:pb-20 text-white overflow-hidden">
         <div class="absolute inset-0 z-0 overflow-hidden">
             <img src="imagenes/casa2.JPG" alt="Nuestras Casas IPUC HDS" class="w-full h-full object-cover object-center">
             <div class="absolute inset-0 bg-indigo-950/80"></div>
         </div>
 
-        <div class="relative z-10 max-w-4xl mx-auto px-4">
-            <span class="inline-block py-1 px-3 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-xs sm:text-sm font-medium mb-4">
-                Salvación en mi hogar
-            </span>
-            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
-                Nuestras 20 Casas
-            </h1>
-            <p class="text-base sm:text-lg text-slate-200 font-light max-w-2xl mx-auto">
-                Encuentra la casa más cercana a tu hogar, conoce a su líder y comunícate directamente para visitarnos.
-            </p>
+        <div class="relative z-10 w-full max-w-6xl mx-auto px-4">
+            <div class="relative flex flex-col lg:flex-row items-center justify-center min-h-[220px] gap-6 lg:gap-0">
+                <!-- Burbuja de video IZQUIERDA -->
+                <div class="lg:absolute lg:left-0 lg:top-1/2 lg:-translate-y-1/2 flex flex-col items-center z-20">
+                    <div class="video-burbuja w-32 h-32 sm:w-36 sm:h-36 md:w-44 md:h-44 bg-indigo-950 relative">
+                        <video controls preload="metadata" poster="imagenes/casa2.JPG" class="w-full h-full object-cover">
+                            <source src="videos/casas-izquierda.mp4" type="video/mp4">
+                            Tu navegador no soporta la reproducción de video HTML5.
+                        </video>
+                    </div>
+                    <span class="mt-2.5 text-[11px] font-bold uppercase tracking-wider text-amber-300 bg-indigo-950/85 px-3 py-0.5 rounded-full border border-amber-400/40">
+                        Salvación en mi hogar
+                    </span>
+                </div>
+
+                <!-- Texto principal centrado -->
+                <div class="max-w-xl mx-auto text-center px-1 sm:px-2">
+                    <span class="inline-block py-1 px-3 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-xs sm:text-sm font-medium mb-4">
+                        Salvación en mi hogar
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+                        Nuestras 20 Casas por Zonas
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-200 font-light max-w-2xl mx-auto">
+                        Presiona la tarjeta de tu zona para desplegar las casas disponibles y ver toda su información.
+                    </p>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- LISTADO DE LAS 20 CASAS -->
-    <main class="py-16 md:py-20 max-w-6xl mx-auto px-4">
-        <div id="gridCasas" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+    <!-- TARJETAS DE ZONAS DESPLEGABLES -->
+    <main class="py-12 md:py-16 max-w-6xl mx-auto px-4">
+        <div id="listaZonasTarjetas" class="space-y-6"></div>
     </main>
 
     <!-- PIE DE PÁGINA -->
@@ -90,6 +109,7 @@
     </footer>
 
     <script>
+        // Menú móvil
         (function () {
             const btnMenu = document.getElementById('btnMenuMovil');
             const panelMenu = document.getElementById('menuMovil');
@@ -115,9 +135,10 @@
             });
         })();
 
+        // Tarjetas de Zonas desplegables con las 20 Casas
         (function () {
-            const casas = [
-                {
+            const casasPorNumero = {
+                1: {
                     numero: 1,
                     nombreCasa: "Casa 1",
                     lider: "Por confirmar",
@@ -128,7 +149,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Un lugar donde Dios transforma familias."
                 },
-                {
+                2: {
                     numero: 2,
                     nombreCasa: "Casa 2",
                     lider: "Juan Diego Villadiego",
@@ -139,7 +160,7 @@
                     imagen: "imagenes/cs2.jpeg",
                     bienvenida: "Tu nuevo hogar."
                 },
-                {
+                3: {
                     numero: 3,
                     nombreCasa: "Casa 3",
                     lider: "Por confirmar",
@@ -150,7 +171,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Puertas abiertas para compartir la Palabra."
                 },
-                {
+                4: {
                     numero: 4,
                     nombreCasa: "Casa 4",
                     lider: "Por confirmar",
@@ -161,7 +182,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Comunión, oración y amor en familia."
                 },
-                {
+                5: {
                     numero: 5,
                     nombreCasa: "Casa 5",
                     lider: "Por confirmar",
@@ -172,7 +193,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Hay un espacio especial esperándote."
                 },
-                {
+                6: {
                     numero: 6,
                     nombreCasa: "Casa 6",
                     lider: "Por confirmar",
@@ -183,7 +204,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Caminando juntos en fe y esperanza."
                 },
-                {
+                7: {
                     numero: 7,
                     nombreCasa: "Casa 7",
                     lider: "Por confirmar",
@@ -194,7 +215,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Un refugio de paz en tu sector."
                 },
-                {
+                8: {
                     numero: 8,
                     nombreCasa: "Casa 8",
                     lider: "Por confirmar",
@@ -205,7 +226,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Bienvenido a crecer en la Palabra."
                 },
-                {
+                9: {
                     numero: 9,
                     nombreCasa: "Casa 9",
                     lider: "Por confirmar",
@@ -216,7 +237,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Salvación en tu hogar cada semana."
                 },
-                {
+                10: {
                     numero: 10,
                     nombreCasa: "Casa 10",
                     lider: "Por confirmar",
@@ -227,7 +248,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Una familia unida en Cristo."
                 },
-                {
+                11: {
                     numero: 11,
                     nombreCasa: "Casa 11",
                     lider: "Por confirmar",
@@ -238,7 +259,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Siempre hay un lugar para ti."
                 },
-                {
+                12: {
                     numero: 12,
                     nombreCasa: "Casa 12",
                     lider: "Por confirmar",
@@ -249,7 +270,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Encuentros que edifican tu vida."
                 },
-                {
+                13: {
                     numero: 13,
                     nombreCasa: "Casa 13",
                     lider: "Por confirmar",
@@ -260,7 +281,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Oración y amistad verdadera."
                 },
-                {
+                14: {
                     numero: 14,
                     nombreCasa: "Casa 14",
                     lider: "Por confirmar",
@@ -271,7 +292,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Cerca de ti para servirte."
                 },
-                {
+                15: {
                     numero: 15,
                     nombreCasa: "Casa 15",
                     lider: "Por confirmar",
@@ -282,7 +303,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Un hogar lleno de presencia de Dios."
                 },
-                {
+                16: {
                     numero: 16,
                     nombreCasa: "Casa 16",
                     lider: "Por confirmar",
@@ -293,7 +314,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Construyendo hogares firmes en la fe."
                 },
-                {
+                17: {
                     numero: 17,
                     nombreCasa: "Casa 17",
                     lider: "Por confirmar",
@@ -304,7 +325,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Te esperamos con los brazos abiertos."
                 },
-                {
+                18: {
                     numero: 18,
                     nombreCasa: "Casa 18",
                     lider: "Por confirmar",
@@ -315,7 +336,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "La iglesia en tu barrio y en tu casa."
                 },
-                {
+                19: {
                     numero: 19,
                     nombreCasa: "Casa 19",
                     lider: "Por confirmar",
@@ -326,7 +347,7 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Compartiendo esperanza cada semana."
                 },
-                {
+                20: {
                     numero: 20,
                     nombreCasa: "Casa 20",
                     lider: "Por confirmar",
@@ -337,10 +358,45 @@
                     imagen: "imagenes/casa2.JPG",
                     bienvenida: "Un lugar de gracia y comunión."
                 }
+            };
+
+            const ZONAS = [
+                {
+                    id: "zona-hogar-sol-terreros",
+                    nombre: "Zona Hogar del Sol y Terreros",
+                    descripcion: "Casas incluidas: Casa #2, Casa #10, Casa #5 y Casa #8.",
+                    numeros: [2, 10, 5, 8],
+                    imagenPortada: "imagenes/cs2.jpeg",
+                    destacada: true
+                },
+                {
+                    id: "zona-amistad-ciudad-verde",
+                    nombre: "Zona La Amistad y Ciudad Verde",
+                    descripcion: "Casas incluidas: Casa #1, Casa #9, Casa #17 y Casa #7.",
+                    numeros: [1, 9, 17, 7],
+                    imagenPortada: "imagenes/casa2.JPG",
+                    destacada: true
+                },
+                {
+                    id: "zona-san-mateo",
+                    nombre: "Zona San Mateo",
+                    descripcion: "Casas incluidas: Casa #14, Casa #6 y Casa #4.",
+                    numeros: [14, 6, 4],
+                    imagenPortada: "imagenes/casa2.JPG",
+                    destacada: true
+                },
+                {
+                    id: "zona-por-definir",
+                    nombre: "Zona por definir",
+                    descripcion: "Casas con zona pendiente por confirmar: Casa #3, Casa #11, Casa #12, Casa #13, Casa #15, Casa #16, Casa #18, Casa #19 y Casa #20.",
+                    numeros: [3, 11, 12, 13, 15, 16, 18, 19, 20],
+                    imagenPortada: "imagenes/casa2.JPG",
+                    destacada: false
+                }
             ];
 
-            const gridCasas = document.getElementById('gridCasas');
-            if (!gridCasas) return;
+            const contenedor = document.getElementById('listaZonasTarjetas');
+            if (!contenedor) return;
 
             const iconoUbicacion = `
                 <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -354,7 +410,7 @@
                 </svg>
             `;
 
-            gridCasas.innerHTML = casas.map((casa) => {
+            function crearTarjetaCasa(casa) {
                 const numeroTexto = casa.telefono ? casa.telefono : "Por confirmar";
                 return `
                     <article class="bg-white rounded-2xl shadow-md hover:shadow-xl transition overflow-hidden border border-slate-200/80 flex flex-col">
@@ -395,7 +451,84 @@
                         </div>
                     </article>
                 `;
+            }
+
+            contenedor.innerHTML = ZONAS.map((zona) => {
+                const tarjetasCasasHTML = zona.numeros
+                    .map((num) => casasPorNumero[num])
+                    .filter(Boolean)
+                    .map((casa) => crearTarjetaCasa(casa))
+                    .join("");
+
+                const badgeEstilo = zona.destacada
+                    ? "bg-amber-400/20 text-amber-300 border-amber-400/40"
+                    : "bg-slate-700/70 text-slate-200 border-slate-500/40";
+
+                return `
+                    <div class="tarjeta-zona bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden transition">
+                        <!-- Cabecera / Tarjeta de Zona presionable -->
+                        <button type="button"
+                                data-target="${zona.id}"
+                                aria-expanded="false"
+                                class="btn-desplegar-zona w-full text-left bg-indigo-950 hover:bg-indigo-900 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition cursor-pointer">
+                            <div class="flex items-center gap-4 min-w-0">
+                                <img src="${zona.imagenPortada}" alt="${zona.nombre}"
+                                     class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-amber-400/40 shrink-0">
+                                <div class="min-w-0">
+                                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${badgeEstilo} mb-1.5">
+                                        ${zona.numeros.length} ${zona.numeros.length === 1 ? 'Casa' : 'Casas'}
+                                    </span>
+                                    <h2 class="text-xl sm:text-2xl font-bold text-white leading-snug">
+                                        ${zona.nombre}
+                                    </h2>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                                        ${zona.descripcion}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/10">
+                                <span class="texto-accion-zona text-xs sm:text-sm font-bold text-amber-300">
+                                    Ver casas
+                                </span>
+                                <span class="flecha-zona w-9 h-9 rounded-full bg-amber-500 text-slate-950 font-black flex items-center justify-center text-base transition-transform duration-300">
+                                    &#9662;
+                                </span>
+                            </div>
+                        </button>
+
+                        <!-- Contenido desplegable de las casas de esta zona -->
+                        <div id="${zona.id}" class="hidden bg-slate-50 p-5 sm:p-6 border-t border-slate-200">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                                ${tarjetasCasasHTML}
+                            </div>
+                        </div>
+                    </div>
+                `;
             }).join("");
+
+            const botonesZona = document.querySelectorAll('.btn-desplegar-zona');
+            botonesZona.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.getAttribute('data-target');
+                    const panel = document.getElementById(targetId);
+                    const textoAccion = btn.querySelector('.texto-accion-zona');
+                    const flecha = btn.querySelector('.flecha-zona');
+
+                    if (!panel) return;
+
+                    const estaAbierto = !panel.classList.contains('hidden');
+                    panel.classList.toggle('hidden', estaAbierto);
+                    btn.setAttribute('aria-expanded', String(!estaAbierto));
+
+                    if (textoAccion) {
+                        textoAccion.textContent = estaAbierto ? 'Ver casas' : 'Ocultar casas';
+                    }
+                    if (flecha) {
+                        flecha.classList.toggle('rotate-180', !estaAbierto);
+                    }
+                });
+            });
         })();
     </script>
 </body>

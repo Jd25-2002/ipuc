@@ -28,6 +28,7 @@
                 <a href="#nosotros" class="hover:text-amber-300 transition">Nosotros</a>
                 <a href="#discipulado" class="hover:text-amber-300 transition">Discipulado</a>
                 <a href="casas.html" class="hover:text-amber-300 transition">Casas</a>
+                <a href="juegos.html" class="hover:text-amber-300 transition">Juegos</a>
                 <a href="#horarios" class="hover:text-amber-300 transition">Horarios</a>
                 <a href="#ubicacion" class="hover:text-amber-300 transition">Ubicación</a>
             </nav>
@@ -51,6 +52,7 @@
                 <a href="#nosotros" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Nosotros</a>
                 <a href="#discipulado" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Discipulado</a>
                 <a href="casas.html" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Casas</a>
+                <a href="juegos.html" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Juegos</a>
                 <a href="#horarios" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Horarios</a>
                 <a href="#ubicacion" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Ubicación</a>
                 <a href="#ubicacion" class="enlace-movil mt-2 bg-amber-500 text-slate-950 text-center py-3 rounded-xl text-sm font-bold hover:bg-amber-400 transition">
@@ -128,14 +130,20 @@
                         </div>
                         <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                             <div>
+                                <div id="alertaEnVivo" class="hidden mb-2.5 flex items-center gap-2 rounded-xl bg-red-600/20 border border-red-500/60 px-3 py-2 text-red-200">
+                                    <span class="h-2.5 w-2.5 rounded-full bg-red-500 animate-ping shrink-0"></span>
+                                    <span class="text-xs font-extrabold uppercase tracking-wide text-red-300">
+                                        estamos en vivo
+                                    </span>
+                                </div>
                                 <p id="estadoHorarioLive" class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">
-                                    Jue 7:00 PM · Sáb 6:30 PM · Dom 9:30 AM
+                                    Jue 7:00 PM - 8:30 PM · Sáb 6:30 PM - 8:30 PM · Dom 9:30 AM - 12:40 PM
                                 </p>
                                 <h3 id="tituloLiveReloj" class="text-base sm:text-lg font-bold text-white mb-1.5">
                                     Transmisión en Facebook
                                 </h3>
                                 <p id="mensajeLiveReloj" class="text-slate-200 text-xs leading-relaxed mb-3">
-                                    Conéctate a nuestros Lives en vivo por Facebook los jueves a las 7:00 PM, sábados a las 6:30 PM y domingos a las 9:30 AM.
+                                    Conéctate a nuestros Lives en vivo por Facebook los jueves de 7:00 PM a 8:30 PM, sábados de 6:30 PM a 8:30 PM y domingos de 9:30 AM a 12:40 PM.
                                 </p>
                             </div>
                             <div class="pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
@@ -463,26 +471,38 @@
                     </div>
                 </div>
 
-                <div class="bg-indigo-900/50 border border-indigo-800 p-6 sm:p-8 rounded-2xl hover:border-amber-500/50 transition">
-                    <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-xl flex items-center justify-center text-2xl mb-5">
-                        📖
+                <div class="relative overflow-hidden border border-indigo-800 p-6 sm:p-8 rounded-2xl hover:border-amber-500/50 transition min-h-[240px] flex flex-col justify-end">
+                    <img src="imagenes/hd1.jpeg" alt="Servicios sábados"
+                         class="absolute inset-0 w-full h-full object-cover z-0">
+                    <div class="absolute inset-0 bg-indigo-950/75 z-10"></div>
+
+                    <div class="relative z-20">
+                        <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-xl flex items-center justify-center text-2xl mb-5">
+                            📖
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Servicios sábados</h4>
+                        <p class="text-amber-400 font-semibold mb-3">sábados • 06:30 PM</p>
+                        <p class="text-slate-200 text-sm leading-relaxed">
+                            Un tiempo de alabanza y palabra de Dios.
+                        </p>
                     </div>
-                    <h4 class="text-xl font-bold mb-2">Servicios sábados</h4>
-                    <p class="text-amber-400 font-semibold mb-3">sábados • 06:30 PM</p>
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                        Un tiempo de alabanza y palabra de Dios.
-                    </p>
                 </div>
 
-                <div class="bg-indigo-900/50 border border-indigo-800 p-6 sm:p-8 rounded-2xl hover:border-amber-500/50 transition">
-                    <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-xl flex items-center justify-center text-2xl mb-5">
-                        ☀️
+                <div class="relative overflow-hidden border border-indigo-800 p-6 sm:p-8 rounded-2xl hover:border-amber-500/50 transition min-h-[240px] flex flex-col justify-end">
+                    <img src="imagenes/hd2.jpeg" alt="Servicios Dominicales"
+                         class="absolute inset-0 w-full h-full object-cover z-0">
+                    <div class="absolute inset-0 bg-indigo-950/75 z-10"></div>
+
+                    <div class="relative z-20">
+                        <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-xl flex items-center justify-center text-2xl mb-5">
+                            ☀️
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">Servicios Dominicales</h4>
+                        <p class="text-amber-400 font-semibold mb-3">Domingos • 09:30 AM</p>
+                        <p class="text-slate-200 text-sm leading-relaxed">
+                           Un tiempo de alabanza, palabra de Dios y comunion en familia.
+                        </p>
                     </div>
-                    <h4 class="text-xl font-bold mb-2">Servicios Dominicales</h4>
-                    <p class="text-amber-400 font-semibold mb-3">Domingos • 09:30 AM</p>
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                       Un tiempo de alabanza, palabra de Dios y comunion en familia.
-                    </p>
                 </div>
             </div>
         </div>
@@ -767,13 +787,14 @@
             const URL_PAGINA_FACEBOOK = 'https://www.facebook.com/share/19yns3CFNv/?mibextid=wwXIfr';
 
             const FRANJAS_LIVE = [
-                { dia: 4, inicioMin: 19 * 60, finMin: 21 * 60, etiqueta: 'Jueves · 07:00 PM' },
-                { dia: 6, inicioMin: 18 * 60 + 30, finMin: 20 * 60 + 30, etiqueta: 'Sábado · 06:30 PM' },
-                { dia: 0, inicioMin: 9 * 60 + 30, finMin: 12 * 60, etiqueta: 'Domingo · 09:30 AM' }
+                { dia: 4, inicioMin: 19 * 60, finMin: 20 * 60 + 30, etiqueta: 'Jueves · 07:00 PM - 08:30 PM' },
+                { dia: 6, inicioMin: 18 * 60 + 30, finMin: 20 * 60 + 30, etiqueta: 'Sábado · 06:30 PM - 08:30 PM' },
+                { dia: 0, inicioMin: 9 * 60 + 30, finMin: 12 * 60 + 40, etiqueta: 'Domingo · 09:30 AM - 12:40 PM' }
             ];
 
             const linkEl = document.getElementById('linkPaginaFacebook');
             const badgeEl = document.getElementById('badgeLiveReloj');
+            const alertaEl = document.getElementById('alertaEnVivo');
             const estadoEl = document.getElementById('estadoHorarioLive');
             const tituloEl = document.getElementById('tituloLiveReloj');
             const mensajeEl = document.getElementById('mensajeLiveReloj');
@@ -793,19 +814,22 @@
                 );
 
                 if (franjaActiva) {
+                    if (alertaEl) {
+                        alertaEl.classList.remove('hidden');
+                    }
                     if (badgeEl) {
-                        badgeEl.textContent = 'Estamos en vivo';
+                        badgeEl.textContent = 'estamos en vivo';
                         badgeEl.className = 'absolute top-2.5 left-2.5 bg-red-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full animate-pulse';
                     }
                     if (estadoEl) {
-                        estadoEl.textContent = `Estamos en vivo · ${franjaActiva.etiqueta}`;
+                        estadoEl.textContent = `estamos en vivo · ${franjaActiva.etiqueta}`;
                         estadoEl.className = 'text-[11px] font-bold uppercase tracking-wider text-red-400 mb-1';
                     }
                     if (tituloEl) {
-                        tituloEl.textContent = '¡Estamos en vivo ahora!';
+                        tituloEl.textContent = 'estamos en vivo ahora';
                     }
                     if (mensajeEl) {
-                        mensajeEl.textContent = 'Nuestra transmisión ya comenzó. Entra a nuestra página de Facebook y conéctate ahora mismo.';
+                        mensajeEl.textContent = 'Nuestra transmisión está activa en este momento. Haz clic para unirte en Facebook.';
                     }
                     if (linkEl) {
                         linkEl.textContent = 'Entrar al en vivo';
@@ -814,19 +838,22 @@
                         tarjetaEl.classList.add('border-red-500/70');
                     }
                 } else {
+                    if (alertaEl) {
+                        alertaEl.classList.add('hidden');
+                    }
                     if (badgeEl) {
                         badgeEl.textContent = 'Agenda Live';
                         badgeEl.className = 'absolute top-2.5 left-2.5 bg-amber-500 text-slate-950 text-[11px] font-bold px-2.5 py-0.5 rounded-full';
                     }
                     if (estadoEl) {
-                        estadoEl.textContent = 'Jue 7:00 PM · Sáb 6:30 PM · Dom 9:30 AM';
+                        estadoEl.textContent = 'Jue 7:00 PM - 8:30 PM · Sáb 6:30 PM - 8:30 PM · Dom 9:30 AM - 12:40 PM';
                         estadoEl.className = 'text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1';
                     }
                     if (tituloEl) {
                         tituloEl.textContent = 'Transmisión en Facebook';
                     }
                     if (mensajeEl) {
-                        mensajeEl.textContent = 'Conéctate a nuestros Lives en vivo por Facebook los jueves a las 7:00 PM, sábados a las 6:30 PM y domingos a las 9:30 AM.';
+                        mensajeEl.textContent = 'Conéctate a nuestros Lives en vivo por Facebook los jueves de 7:00 PM a 8:30 PM, sábados de 6:30 PM a 8:30 PM y domingos de 9:30 AM a 12:40 PM.';
                     }
                     if (linkEl) {
                         linkEl.textContent = 'Ver página en Facebook';

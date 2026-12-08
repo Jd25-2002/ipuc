@@ -220,3 +220,26 @@ window.CASAS_DE_FE = [
         bienvenida: "Un lugar de gracia y comunión."
     }
 ];
+
+window.CASAS_UTILS = {
+    obtenerCasaPorNumero(numero) {
+        const num = Number(numero);
+        return window.CASAS_DE_FE.find((casa) => casa.numero === num) || null;
+    },
+    obtenerCasasConfirmadas() {
+        return window.CASAS_DE_FE.filter(
+            (casa) => casa.lider && casa.lider.trim().toLowerCase() !== "por confirmar"
+        );
+    },
+    obtenerCasasPorConfirmar() {
+        return window.CASAS_DE_FE.filter(
+            (casa) => !casa.lider || casa.lider.trim().toLowerCase() === "por confirmar"
+        );
+    },
+    obtenerEnlaceWhatsAppSeguro(casa, fallbackUrl = "https://wa.me/573232868001") {
+        if (casa && typeof casa.whatsappLink === "string" && casa.whatsappLink.startsWith("https://wa.me/")) {
+            return casa.whatsappLink;
+        }
+        return fallbackUrl;
+    }
+};

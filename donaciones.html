@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donaciones | IPUC HDS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- NAVEGACIÓN -->
+    <header id="barraNavegacion" class="fixed top-0 left-0 w-full bg-indigo-950/90 backdrop-blur-md shadow-md z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 md:py-4 flex justify-between items-center">
+            <a href="index.html" class="text-xl md:text-2xl font-bold text-white flex items-center gap-2 shrink-0 drop-shadow-sm">
+                <span class="bg-amber-500 text-slate-950 p-1.5 rounded-lg text-sm font-black">✝</span>
+                IPUC HDS
+            </a>
+
+            <!-- Menú PC -->
+            <nav class="hidden md:flex gap-7 font-medium text-white/90">
+                <a href="index.html" class="hover:text-amber-300 transition">Inicio</a>
+                <a href="index.html#nosotros" class="hover:text-amber-300 transition">Nosotros</a>
+                <a href="index.html#discipulado" class="hover:text-amber-300 transition">Discipulado</a>
+                <a href="casas.html" class="hover:text-amber-300 transition">Casas</a>
+                <a href="juegos.html" class="hover:text-amber-300 transition">Juegos</a>
+                <a href="donaciones.html" class="text-amber-300 font-semibold transition">Donaciones</a>
+                <a href="index.html#horarios" class="hover:text-amber-300 transition">Horarios</a>
+                <a href="index.html#ubicacion" class="hover:text-amber-300 transition">Ubicación</a>
+            </nav>
+
+            <!-- Botón Visítanos PC -->
+            <a href="index.html#ubicacion" class="hidden md:inline-block bg-amber-500 text-slate-950 px-5 py-2.5 rounded-full text-sm font-bold hover:bg-amber-400 transition shadow-md">
+                Visítanos
+            </a>
+
+            <!-- Botón Menú Celular -->
+            <button type="button" id="btnMenuMovil" aria-label="Abrir menú" aria-expanded="false"
+                    class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-900/80 text-white border border-white/25 hover:bg-indigo-800 transition cursor-pointer">
+                <span id="iconoMenuMovil" class="text-xl leading-none">&#9776;</span>
+            </button>
+        </div>
+
+        <!-- Menú desplegable Celular -->
+        <div id="menuMovil" class="hidden md:hidden bg-indigo-950/95 backdrop-blur-md border-t border-white/15 px-4 py-4 shadow-xl">
+            <nav class="flex flex-col gap-2.5 font-medium text-white">
+                <a href="index.html" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Inicio</a>
+                <a href="index.html#nosotros" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Nosotros</a>
+                <a href="index.html#discipulado" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Discipulado</a>
+                <a href="casas.html" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Casas</a>
+                <a href="juegos.html" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Juegos</a>
+                <a href="donaciones.html" class="enlace-movil py-2 px-3 rounded-lg bg-white/10 text-amber-300 transition">Donaciones</a>
+                <a href="index.html#horarios" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Horarios</a>
+                <a href="index.html#ubicacion" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Ubicación</a>
+                <a href="index.html" class="enlace-movil mt-2 bg-amber-500 text-slate-950 text-center py-3 rounded-xl text-sm font-bold hover:bg-amber-400 transition">
+                    Volver a la Portada
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ENCABEZADO -->
+    <section class="relative pt-28 pb-14 md:pt-36 md:pb-20 text-center text-white overflow-hidden">
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="imagenes/img2.jpeg" alt="Donaciones IPUC HDS" class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-indigo-950/80"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4">
+            <span class="inline-block py-1 px-3 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-xs sm:text-sm font-medium mb-4">
+                Ofrendas y aportes con transparencia
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+                Donaciones
+            </h1>
+            <p class="text-base sm:text-lg text-slate-200 font-light max-w-2xl mx-auto">
+                Realiza tu aporte a través de Nequi, Llave o Bre-B verificando siempre el titular y el canal oficial antes de confirmar.
+            </p>
+        </div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="py-12 md:py-16 max-w-6xl mx-auto px-4 space-y-10">
+
+        <!-- AVISO DE SEGURIDAD -->
+        <div class="bg-amber-50 border border-amber-300 rounded-2xl p-5 text-slate-800 text-xs sm:text-sm space-y-2">
+            <p class="font-bold text-indigo-950 text-sm sm:text-base">Seguridad en transacciones digitales</p>
+            <p>
+                Verifica que la página esté cargada bajo <strong>HTTPS</strong> y que el nombre enmascarado o titular que muestra tu app bancaria o billetera coincida con el destino oficial antes de aprobar.
+            </p>
+            <p class="text-slate-600">
+                Para cobros automatizados por API o pasarela con confirmación en tiempo real, las llaves secretas y la validación de webhooks deben residir en tu servidor backend, nunca en el código público del navegador.
+            </p>
+        </div>
+
+        <!-- MÉTODOS: NEQUI, LLAVE Y BRE-B -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- NEQUI -->
+            <article class="bg-white rounded-3xl shadow-lg border border-slate-200 p-6 flex flex-col justify-between">
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-950 mb-3">
+                        Billetera
+                    </span>
+                    <h2 class="text-xl font-bold text-indigo-950 mb-2">Nequi</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mb-4">
+                        Envío directo desde la app Nequi o mediante integración autorizada en servidor.
+                    </p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5 text-xs sm:text-sm">
+                        <p><span class="text-slate-500">Titular:</span> <strong id="lblTitularNequi" class="text-indigo-950">Por configurar</strong></p>
+                        <p><span class="text-slate-500">Número / Canal:</span> <strong id="valDatoNequi" class="text-indigo-950">3000000000</strong></p>
+                    </div>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col gap-2">
+                    <button type="button" data-copiar-id="valDatoNequi"
+                            class="btn-copiar w-full bg-indigo-950 hover:bg-indigo-900 text-white text-xs sm:text-sm font-bold py-2.5 px-4 rounded-xl transition cursor-pointer">
+                        Copiar número Nequi
+                    </button>
+                    <span data-estado-copia="valDatoNequi" class="text-[11px] text-emerald-700 font-semibold min-h-[16px] text-center"></span>
+                </div>
+            </article>
+
+            <!-- LLAVE -->
+            <article class="bg-white rounded-3xl shadow-lg border border-slate-200 p-6 flex flex-col justify-between">
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 mb-3">
+                        Transferencia inmediata
+                    </span>
+                    <h2 class="text-xl font-bold text-indigo-950 mb-2">Llave</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mb-4">
+                        Identificador vinculado a tu cuenta o depósito habilitado para recibir transferencias.
+                    </p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5 text-xs sm:text-sm">
+                        <p><span class="text-slate-500">Titular:</span> <strong id="lblTitularLlave" class="text-indigo-950">Por configurar</strong></p>
+                        <p><span class="text-slate-500">Llave:</span> <strong id="valDatoLlave" class="text-indigo-950">@llaveporconfigurar</strong></p>
+                    </div>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col gap-2">
+                    <button type="button" data-copiar-id="valDatoLlave"
+                            class="btn-copiar w-full bg-indigo-950 hover:bg-indigo-900 text-white text-xs sm:text-sm font-bold py-2.5 px-4 rounded-xl transition cursor-pointer">
+                        Copiar Llave
+                    </button>
+                    <span data-estado-copia="valDatoLlave" class="text-[11px] text-emerald-700 font-semibold min-h-[16px] text-center"></span>
+                </div>
+            </article>
+
+            <!-- BRE-B -->
+            <article class="bg-white rounded-3xl shadow-lg border border-slate-200 p-6 flex flex-col justify-between">
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 mb-3">
+                        Pagos inmediatos Bre-B
+                    </span>
+                    <h2 class="text-xl font-bold text-indigo-950 mb-2">Bre-B</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mb-4">
+                        Sistema interoperable de pagos inmediatos 24/7 en Colombia mediante llave o QR de tu entidad.
+                    </p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5 text-xs sm:text-sm">
+                        <p><span class="text-slate-500">Entidad / Titular:</span> <strong id="lblTitularBreB" class="text-indigo-950">Por configurar</strong></p>
+                        <p><span class="text-slate-500">Llave Bre-B:</span> <strong id="valDatoBreB" class="text-indigo-950">donaciones@ejemplo.co</strong></p>
+                    </div>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col gap-2">
+                    <button type="button" data-copiar-id="valDatoBreB"
+                            class="btn-copiar w-full bg-indigo-950 hover:bg-indigo-900 text-white text-xs sm:text-sm font-bold py-2.5 px-4 rounded-xl transition cursor-pointer">
+                        Copiar Llave Bre-B
+                    </button>
+                    <span data-estado-copia="valDatoBreB" class="text-[11px] text-emerald-700 font-semibold min-h-[16px] text-center"></span>
+                </div>
+            </article>
+        </div>
+
+        <!-- GENERADOR DE REFERENCIA / SOLICITUD SEGURA -->
+        <section class="bg-white rounded-3xl shadow-lg border border-slate-200 p-6 sm:p-8">
+            <h2 class="text-xl sm:text-2xl font-bold text-indigo-950 mb-2">Generar referencia de aporte</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mb-6">
+                Valida el monto y genera un código de referencia limpio para incluir en el concepto o comprobante de tu transferencia.
+            </p>
+
+            <form id="formDonacion" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                <div>
+                    <label for="metodoDonacion" class="block text-xs font-bold uppercase tracking-wider text-indigo-950 mb-1.5">
+                        Método
+                    </label>
+                    <select id="metodoDonacion" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white text-indigo-950">
+                        <option value="Nequi">Nequi</option>
+                        <option value="Llave">Llave</option>
+                        <option value="Bre-B">Bre-B</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="montoDonacion" class="block text-xs font-bold uppercase tracking-wider text-indigo-950 mb-1.5">
+                        Monto (COP)
+                    </label>
+                    <input id="montoDonacion" type="number" min="1000" max="12110000" step="100" placeholder="Ej. 20000"
+                           class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white text-indigo-950" required>
+                </div>
+
+                <div>
+                    <button type="submit"
+                            class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 px-5 rounded-xl text-sm transition shadow cursor-pointer">
+                        Generar referencia segura
+                    </button>
+                </div>
+            </form>
+
+            <div id="resultadoReferencia" class="hidden mt-5 p-4 rounded-2xl bg-indigo-950 text-white text-xs sm:text-sm space-y-1"></div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-slate-900 text-slate-400 py-10 text-center text-xs sm:text-sm px-4">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-white font-semibold text-base mb-2">IPUC HDS</p>
+            <p>© 2026 Todos los derechos reservados. Juan Diego V.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Reemplaza solo estos datos públicos de recepción (nunca pongas llaves secretas aquí)
+        const CONFIG_DONACIONES = {
+            nequi: { titular: "Por configurar", dato: "3000000000" },
+            llave: { titular: "Por configurar", dato: "@llaveporconfigurar" },
+            breb:  { titular: "Por configurar", dato: "donaciones@ejemplo.co" },
+            // Si tienes un endpoint HTTPS en tu servidor para crear órdenes/pagos, colócalo aquí:
+            endpointBackend: ""
+        };
+
+        (function () {
+            const btnMenu = document.getElementById('btnMenuMovil');
+            const panelMenu = document.getElementById('menuMovil');
+            const iconoMenu = document.getElementById('iconoMenuMovil');
+            const enlacesMovil = document.querySelectorAll('.enlace-movil');
+
+            if (!btnMenu || !panelMenu) return;
+
+            function alternarMenu(forzarCerrar) {
+                const estaAbierto = !panelMenu.classList.contains('hidden');
+                const abrir = forzarCerrar ? false : !estaAbierto;
+
+                panelMenu.classList.toggle('hidden', !abrir);
+                btnMenu.setAttribute('aria-expanded', String(abrir));
+                if (iconoMenu) {
+                    iconoMenu.innerHTML = abrir ? '&times;' : '&#9776;';
+                }
+            }
+
+            btnMenu.addEventListener('click', () => alternarMenu(false));
+            enlacesMovil.forEach((enlace) => {
+                enlace.addEventListener('click', () => alternarMenu(true));
+            });
+        })();
+
+        (function () {
+            document.getElementById('lblTitularNequi').textContent = CONFIG_DONACIONES.nequi.titular;
+            document.getElementById('valDatoNequi').textContent = CONFIG_DONACIONES.nequi.dato;
+
+            document.getElementById('lblTitularLlave').textContent = CONFIG_DONACIONES.llave.titular;
+            document.getElementById('valDatoLlave').textContent = CONFIG_DONACIONES.llave.dato;
+
+            document.getElementById('lblTitularBreB').textContent = CONFIG_DONACIONES.breb.titular;
+            document.getElementById('valDatoBreB').textContent = CONFIG_DONACIONES.breb.dato;
+
+            document.querySelectorAll('.btn-copiar').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const targetId = btn.getAttribute('data-copiar-id');
+                    const texto = document.getElementById(targetId)?.textContent?.trim() || '';
+                    const estadoEl = document.querySelector(`[data-estado-copia="${targetId}"]`);
+                    try {
+                        await navigator.clipboard.writeText(texto);
+                        if (estadoEl) estadoEl.textContent = 'Copiado al portapapeles';
+                    } catch (_) {
+                        if (estadoEl) estadoEl.textContent = 'Selecciona y copia manualmente: ' + texto;
+                    }
+                });
+            });
+
+            const form = document.getElementById('formDonacion');
+            const boxResultado = document.getElementById('resultadoReferencia');
+
+            form?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const metodo = document.getElementById('metodoDonacion').value;
+                const monto = Number(document.getElementById('montoDonacion').value);
+
+                if (!Number.isFinite(monto) || monto < 1000) {
+                    boxResultado.classList.remove('hidden');
+                    boxResultado.textContent = 'Ingresa un monto válido igual o superior a $1.000 COP.';
+                    return;
+                }
+
+                const refAleatoria = 'HDS-' + Date.now().toString(36).toUpperCase() + '-' + Math.floor(100 + Math.random() * 900);
+                const montoFormateado = new Intl.NumberFormat('es-CO', {
+                    style: 'currency',
+                    currency: 'COP',
+                    maximumFractionDigits: 0
+                }).format(monto);
+
+                boxResultado.classList.remove('hidden');
+                boxResultado.innerHTML = `
+                    <p class="font-bold text-amber-300">Referencia generada: ${refAleatoria}</p>
+                    <p>Método: <strong>${metodo}</strong> · Monto: <strong>${montoFormateado}</strong></p>
+                    <p class="text-slate-300 text-xs">Usa este código como referencia o concepto al completar tu operación en el canal oficial.</p>
+                `;
+
+                if (CONFIG_DONACIONES.endpointBackend && CONFIG_DONACIONES.endpointBackend.startsWith('https://')) {
+                    try {
+                        const resp = await fetch(CONFIG_DONACIONES.endpointBackend, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ metodo, monto, referencia: refAleatoria })
+                        });
+                        if (resp.ok) {
+                            const data = await resp.json();
+                            if (data.checkoutUrl && data.checkoutUrl.startsWith('https://')) {
+                                window.location.href = data.checkoutUrl;
+                            }
+                        }
+                    } catch (_) {
+                        // Mantiene la referencia local si el servidor aún no está conectado
+                    }
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

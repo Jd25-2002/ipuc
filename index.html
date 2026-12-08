@@ -29,6 +29,7 @@
                 <a href="#discipulado" class="hover:text-amber-300 transition">Discipulado</a>
                 <a href="casas.html" class="hover:text-amber-300 transition">Casas</a>
                 <a href="juegos.html" class="hover:text-amber-300 transition">Juegos</a>
+                <a href="donaciones.html" class="hover:text-amber-300 transition">Donaciones</a>
                 <a href="#horarios" class="hover:text-amber-300 transition">Horarios</a>
                 <a href="#ubicacion" class="hover:text-amber-300 transition">Ubicación</a>
             </nav>
@@ -53,6 +54,7 @@
                 <a href="#discipulado" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Discipulado</a>
                 <a href="casas.html" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Casas</a>
                 <a href="juegos.html" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Juegos</a>
+                <a href="donaciones.html" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Donaciones</a>
                 <a href="#horarios" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Horarios</a>
                 <a href="#ubicacion" class="enlace-movil py-2 px-3 rounded-lg hover:bg-white/10 hover:text-amber-300 transition">Ubicación</a>
                 <a href="#ubicacion" class="enlace-movil mt-2 bg-amber-500 text-slate-950 text-center py-3 rounded-xl text-sm font-bold hover:bg-amber-400 transition">
@@ -637,9 +639,14 @@
             if ('scrollRestoration' in history) {
                 history.scrollRestoration = 'manual';
             }
-            window.addEventListener('load', () => {
-                window.scrollTo({ top: 0, behavior: 'auto' });
-            });
+            if (window.location.hash) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+            function irAlInicio() {
+                window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+            }
+            window.addEventListener('load', irAlInicio);
+            window.addEventListener('pageshow', irAlInicio);
         })();
 
         (function () {
